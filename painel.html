@@ -193,6 +193,43 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
 .credito a{color:var(--tinta)}
 .voltar{font-size:13px}
 
+
+/* editar site */
+.ed-grade{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:16px;align-items:start}
+.ed-form{display:flex;flex-direction:column;gap:16px}
+.ed-bloco{display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:1px solid var(--linha)}
+.ed-bloco:first-of-type{border-top:0;padding-top:0}
+.ed-bloco h4{font-family:var(--sans);font-weight:500;font-size:14px}
+.ed-form .campo label{font-size:12px;color:var(--tinta-2)}
+.ed-form .entrada{min-height:40px;border-radius:8px;font-size:15px;padding:7px 11px;background:#fff}
+.ed-form textarea.entrada{resize:vertical;min-height:84px;line-height:1.45}
+.cores{display:flex;gap:8px;flex-wrap:wrap}
+.cores label{cursor:pointer}
+.cores input{position:absolute;opacity:0;pointer-events:none}
+.cores span{display:block;width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--linha)}
+.cores input:checked+span{box-shadow:0 0 0 2px var(--tinta)}
+.cores input:focus-visible+span{outline:2px solid var(--tinta);outline-offset:3px}
+.foto-bt{display:flex;align-items:center;gap:12px}
+.foto-bt img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--linho)}
+.foto-bt label{display:inline-flex;align-items:center;height:36px;padding:0 13px;border:1px solid var(--linha);border-radius:8px;background:#fff;font-size:14px;cursor:pointer}
+.foto-bt label:hover{border-color:var(--tinta)}
+.foto-bt input{position:absolute;opacity:0;width:1px;height:1px}
+.foto-bt input:focus-visible+label{outline:2px solid var(--tinta)}
+.salvar{display:flex;gap:10px;align-items:center;position:sticky;bottom:0;background:var(--card);padding:12px 0 2px;border-top:1px solid var(--linha)}
+.salvar .botao{min-height:40px;border-radius:8px;padding:0 18px;font-size:14px}
+.salvar small{font-size:12px;color:var(--tinta-2);margin-left:auto;text-align:right}
+.previa{position:sticky;top:80px}
+.previa .card-topo{align-items:center}
+.moldura{margin-top:12px;background:var(--fundo);border-radius:8px;padding:12px;overflow:hidden}
+.tela{position:relative;height:620px;overflow:hidden;border-radius:6px;box-shadow:0 10px 30px -18px rgba(0,0,0,.4);background:#fff;margin:0 auto}
+.tela iframe{border:0;background:#fff;position:absolute;left:0;top:0;transform-origin:0 0}
+.moldura.cel .tela{width:375px;max-width:100%;border-radius:22px;border:8px solid var(--escuro)}
+.moldura.cel .tela iframe{width:100%;height:100%;transform:none}
+.mudou{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#7a5a12}
+.mudou i{width:7px;height:7px;border-radius:50%;background:#d9a520}
+.mudou[hidden]{display:none}
+@media (max-width:1100px){.ed-grade{grid-template-columns:1fr}.previa{position:static}.tela{height:520px}}
+
 /* menu de baixo no celular */
 .abaixo{display:none}
 
@@ -208,7 +245,7 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
   .form{grid-template-columns:1fr 1fr}
   .form .seg,.form .c-desc,.form .botao{grid-column:1 / -1}
   .seg{width:100%}.seg label{flex:1}.seg span{justify-content:center}
-  .abaixo{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--escuro);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .abaixo{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--escuro);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
   .abaixo button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:#a99d8e;font-size:12px;padding:6px 0;border-radius:8px;cursor:pointer}
   .abaixo button[aria-current=page]{color:#fff;background:var(--escuro-2)}
   .abaixo svg{width:20px;height:20px}
@@ -253,6 +290,9 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
   <symbol id="i-sacola" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
   <symbol id="i-sobe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M14 8h6v6"/></symbol>
   <symbol id="i-site" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+  <symbol id="i-lapis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-cel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
   <symbol id="i-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></symbol>
 </svg>
 
@@ -265,6 +305,7 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
       <button type="button" data-vista="resumo" aria-current="page" style="--c:var(--rosa)"><svg><use href="#i-casa"/></svg>Visão geral</button>
       <button type="button" data-vista="fin" style="--c:var(--salvia)"><svg><use href="#i-cifrao"/></svg>Vendas e gastos</button>
       <button type="button" data-vista="cat" style="--c:var(--lilas)"><svg><use href="#i-cat"/></svg>Catálogo</button>
+      <button type="button" data-vista="site" style="--c:var(--amarelo)"><svg><use href="#i-lapis"/></svg>Editar site</button>
       <span class="grupo">Atalhos</span>
       <a class="item" href="index.html"><svg><use href="#i-site"/></svg>Ver o site</a>
       <a class="item" href="propostas.html"><svg><use href="#i-sobe"/></svg>Voltar às propostas</a>
@@ -382,6 +423,55 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
         </div>
       </section>
 
+      <!-- EDITAR SITE -->
+      <section class="vista" id="v-site" hidden>
+        <div class="ed-grade">
+          <div class="card">
+            <h3>Textos e imagens</h3><p class="sub">O que você muda aqui aparece na prévia ao lado.</p>
+            <form class="ed-form" id="ed" style="margin-top:16px">
+              <div class="ed-bloco">
+                <h4>Aviso no topo do site</h4>
+                <label class="chave"><input type="checkbox" id="e-aviso-on"><i></i><span>Mostrar aviso</span></label>
+                <div class="campo"><label for="e-aviso">Texto do aviso</label><input class="entrada" id="e-aviso" value="Encomendas de Natal até 15 de dezembro"></div>
+              </div>
+              <div class="ed-bloco">
+                <h4>Abertura</h4>
+                <div class="foto-bt"><img id="e-logo-mini" src="img/logo.webp" alt=""><input type="file" id="e-logo" accept="image/*"><label for="e-logo">Trocar imagem</label></div>
+                <div class="campo"><label for="e-etq">Etiqueta</label><input class="entrada" id="e-etq"></div>
+                <div class="campo"><label for="e-tit">Título</label><textarea class="entrada" id="e-tit" rows="2"></textarea></div>
+                <div class="campo"><label for="e-txt">Texto</label><textarea class="entrada" id="e-txt" rows="4"></textarea></div>
+              </div>
+              <div class="ed-bloco">
+                <h4>Seção “Os dois lados”</h4>
+                <label class="chave"><input type="checkbox" id="e-lados-on" checked><i></i><span>Mostrar no site</span></label>
+                <div class="campo"><label for="e-l1">Primeiro lado</label><input class="entrada" id="e-l1"></div>
+                <div class="campo"><label for="e-l1t">Texto</label><textarea class="entrada" id="e-l1t" rows="2"></textarea></div>
+                <div class="campo"><label for="e-l2">Segundo lado</label><input class="entrada" id="e-l2"></div>
+                <div class="campo"><label for="e-l2t">Texto</label><textarea class="entrada" id="e-l2t" rows="2"></textarea></div>
+              </div>
+              <div class="ed-bloco">
+                <h4>Cor das etiquetas</h4>
+                <div class="cores" role="radiogroup" aria-label="Cor das etiquetas" id="e-cores"></div>
+              </div>
+              <div class="salvar">
+                <button class="botao" type="submit">Publicar</button>
+                <button class="botao claro" type="button" id="e-desfaz">Desfazer</button>
+                <small><span class="mudou" id="e-mudou" hidden><i></i>Mudanças não publicadas</span></small>
+              </div>
+            </form>
+          </div>
+          <div class="card previa">
+            <div class="card-topo"><div><h3>Prévia</h3><p class="sub">Como o site fica pra quem visita</p></div>
+              <div class="troca" role="group" aria-label="Tamanho da prévia">
+                <button type="button" data-tam="pc" aria-pressed="true" aria-label="Computador"><svg width="16" height="16" style="vertical-align:-3px"><use href="#i-pc"/></svg></button>
+                <button type="button" data-tam="cel" aria-pressed="false" aria-label="Celular"><svg width="16" height="16" style="vertical-align:-3px"><use href="#i-cel"/></svg></button>
+              </div>
+            </div>
+            <div class="moldura" id="moldura"><div class="tela" id="tela"><iframe id="ifr" title="Prévia do site da Fio vivo"></iframe></div></div>
+          </div>
+        </div>
+      </section>
+
       <p class="credito">Prévia feita por <a href="https://gabriellimakuiawinski-alt.github.io/Portif-lio/" target="_blank" rel="noopener">Gabriel Kuiawinski</a> · <a class="voltar" href="propostas.html">ver as propostas</a></p>
     </main>
   </div>
@@ -391,6 +481,7 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
   <button type="button" data-vista="resumo" aria-current="page"><svg><use href="#i-casa"/></svg>Geral</button>
   <button type="button" data-vista="fin"><svg><use href="#i-cifrao"/></svg>Vendas</button>
   <button type="button" data-vista="cat"><svg><use href="#i-cat"/></svg>Catálogo</button>
+  <button type="button" data-vista="site"><svg><use href="#i-lapis"/></svg>Site</button>
 </nav>
 
 <dialog id="dlg">
@@ -428,9 +519,9 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
   $("hoje").textContent=hoje.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
 
   /* ---------- navegação ---------- */
-  var TIT={resumo:"Visão geral",fin:"Vendas e gastos",cat:"Catálogo"};
+  var TIT={resumo:"Visão geral",fin:"Vendas e gastos",cat:"Catálogo",site:"Editar site"};
   function vai(v){
-    ["resumo","fin","cat"].forEach(function(k){$("v-"+k).hidden=k!==v});
+    ["resumo","fin","cat","site"].forEach(function(k){$("v-"+k).hidden=k!==v});if(v==="site")abreEditor();
     document.querySelectorAll("[data-vista]").forEach(function(b){if(b.getAttribute("data-vista")===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
     $("titulo").textContent=TIT[v];document.querySelector(".periodo").style.visibility=v==="resumo"?"visible":"hidden";
     window.scrollTo(0,0);
@@ -611,6 +702,43 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
   /* redesenha gráficos ao trocar de tela ou redimensionar */
   document.querySelectorAll("[data-vista]").forEach(function(b){b.addEventListener("click",function(){if(b.getAttribute("data-vista")==="fin")grafMes();if(b.getAttribute("data-vista")==="resumo")grafDia()})});
   var tR;window.addEventListener("resize",function(){clearTimeout(tR);tR=setTimeout(function(){if(!$("v-resumo").hidden)grafDia();if(!$("v-fin").hidden)grafMes()},120)});
+
+  /* ---------- editar site ---------- */
+  var ifr=$("ifr"),doc=null,orig=null,carregou=false;
+  var CORES=[["#a9876a","Marrom"],["#c98a7e","Coral"],["#b5869a","Rosa"],["#8c74c7","Lilás"],["#6f86c0","Azul"],["#6c9a5c","Sálvia"],["#2b2621","Preto"]];
+  CORES.forEach(function(c,i){var l=el("label"),ip=el("input");ip.type="radio";ip.name="cor";ip.value=c[0];ip.checked=i===0;ip.setAttribute("aria-label",c[1]);var sp=el("span");sp.style.background=c[0];l.appendChild(ip);l.appendChild(sp);$("e-cores").appendChild(l)});
+  function abreEditor(){if(window.innerWidth<700&&!carregou){$("moldura").classList.add("cel");document.querySelectorAll("[data-tam]").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-tam")==="cel")})}setTimeout(escala,0);if(!carregou){carregou=true;ifr.src="index.html"}}
+  function q(sel,all){return doc?(all?doc.querySelectorAll(sel):doc.querySelector(sel)):null}
+  ifr.addEventListener("load",function(){
+    try{doc=ifr.contentDocument}catch(e){doc=null}
+    if(!doc)return;
+    var st=doc.createElement("style");st.textContent="#aviso-topo{background:var(--tinta);color:var(--papel);text-align:center;font:500 14px/1.4 var(--sans);padding:9px 16px}#aviso-topo[hidden]{display:none}";doc.head.appendChild(st);
+    var av=doc.createElement("div");av.id="aviso-topo";av.hidden=true;doc.body.insertBefore(av,doc.body.firstChild);
+    var lados=q(".lado",true);
+    orig={etq:q(".abertura .etiqueta").textContent,tit:q(".abertura h1").textContent,txt:q(".abertura p").textContent,
+      l1:lados[0].querySelector("h3").textContent,l1t:lados[0].querySelector("p").textContent,l2:lados[1].querySelector("h3").textContent,l2t:lados[1].querySelector("p").textContent,logo:q(".abertura .logo").src};
+    preenche();
+  });
+  function preenche(){$("e-etq").value=orig.etq;$("e-tit").value=orig.tit;$("e-txt").value=orig.txt;$("e-l1").value=orig.l1;$("e-l1t").value=orig.l1t;$("e-l2").value=orig.l2;$("e-l2t").value=orig.l2t;$("e-aviso-on").checked=false;$("e-lados-on").checked=true;$("e-logo-mini").src="img/logo.webp";document.querySelector("#e-cores input").checked=true;aplica(true)}
+  function aplica(inicio){
+    if(!doc)return;
+    var av=q("#aviso-topo");av.textContent=$("e-aviso").value;av.hidden=!$("e-aviso-on").checked||!$("e-aviso").value.trim();
+    q(".abertura .etiqueta").textContent=$("e-etq").value;q(".abertura h1").textContent=$("e-tit").value;
+    var p=q(".abertura p");if(p.textContent!==$("e-txt").value)p.textContent=$("e-txt").value;
+    var lados=q(".lado",true);lados[0].querySelector("h3").textContent=$("e-l1").value;lados[0].querySelector("p").textContent=$("e-l1t").value;lados[1].querySelector("h3").textContent=$("e-l2").value;lados[1].querySelector("p").textContent=$("e-l2t").value;
+    q(".lados").style.display=$("e-lados-on").checked?"":"none";
+    doc.documentElement.style.setProperty("--etiqueta",document.querySelector("#e-cores input:checked").value);
+    $("e-mudou").hidden=!!inicio;
+  }
+  $("ed").addEventListener("input",function(e){if(e.target.id!=="e-logo")aplica()});
+  $("ed").addEventListener("change",function(e){if(e.target.type!=="file")aplica()});
+  $("e-logo").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f||!doc)return;var r=new FileReader();r.onload=function(){q(".abertura .logo").src=r.result;var mm=q(".marca img");if(mm)mm.src=r.result;$("e-logo-mini").src=r.result;$("e-mudou").hidden=false};r.readAsDataURL(f)});
+  $("e-desfaz").addEventListener("click",function(){if(!orig)return;q(".abertura .logo").src=orig.logo;var mm=q(".marca img");if(mm)mm.src=orig.logo;preenche();mostra("Mudanças desfeitas")});
+  $("ed").addEventListener("submit",function(e){e.preventDefault();$("e-mudou").hidden=true;mostra("Publicado! Na versão final, o site muda na hora")});
+  function escala(){var m=$("moldura");if(m.classList.contains("cel")){ifr.style.width=ifr.style.height=ifr.style.transform="";return}
+    var t=$("tela"),w=t.clientWidth,h=t.clientHeight,L=1280,k=w/L;ifr.style.width=L+"px";ifr.style.height=(h/k)+"px";ifr.style.transform="scale("+k+")"}
+  document.querySelectorAll("[data-tam]").forEach(function(b){b.addEventListener("click",function(){$("moldura").classList.toggle("cel",b.getAttribute("data-tam")==="cel");document.querySelectorAll("[data-tam]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});escala()})});
+  window.addEventListener("resize",function(){if(!$("v-site").hidden)escala()});
 
   fin();resumo();cat();
 })();
