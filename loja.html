@@ -226,7 +226,8 @@ dialog .botao{margin-top:22px}
 <script src="pecas.js"></script>
 <script>
 (function(){
-  var P=window.PECAS||[];
+  var P=(window.PECAS||[]).slice();
+  try{JSON.parse(localStorage.getItem("fiovivo-novas")||"[]").forEach(function(p){p.nova=1;if(!p.img)p.img="img/logo.webp";P.unshift(p)})}catch(e){}
   var CATS={todas:{n:"Todas",c:""},guias:{n:"Guias",c:"var(--lilas)"},colares:{n:"Colares",c:"var(--coral)"},conjuntos:{n:"Conjuntos",c:"var(--salvia)"},pulseiras:{n:"Pulseiras",c:"var(--amarelo)"}};
   function $(id){return document.getElementById(id)}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -252,7 +253,7 @@ dialog .botao{margin-top:22px}
       var v=valor(p.preco),enc=!v||encomenda[p.id];
       var a=el("article","peca");
       var f=el("div","foto"),im=el("img");im.src=p.img;im.alt=p.nome+(p.sub?", "+p.sub.toLowerCase():"");im.loading=ix<8?"eager":"lazy";im.width=400;im.height=500;f.appendChild(im);
-      f.appendChild(el("span","etiqueta"+(enc?" enc":""),enc?"Sob encomenda":"Pronta entrega"));a.appendChild(f);
+      f.appendChild(el("span","etiqueta"+(enc?" enc":""),p.nova?"Novidade":enc?"Sob encomenda":"Pronta entrega"));a.appendChild(f);
       var info=el("div","info");info.appendChild(el("h3",null,p.nome));if(p.sub)info.appendChild(el("p",null,p.sub));
       var r=el("div","rodape");
       if(v){r.appendChild(el("span","preco",reais(v)));r.appendChild(el("span","parcela",v>=60?"ou 3× de "+reais(v/3):"ou "+reais(v*.95)+" no Pix"))}

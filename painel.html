@@ -177,7 +177,7 @@ tr.esgotada .peca-c{opacity:.5}
 .resumo-cat{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--tinta-2)}
 .resumo-cat b{color:var(--tinta);font-weight:500}
 
-dialog{border:0;border-radius:14px;background:var(--card);padding:24px;width:min(420px,calc(100% - 32px));box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+dialog{border:0;border-radius:14px;background:var(--card);padding:24px;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);overflow-y:auto;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
 dialog::backdrop{background:rgba(35,31,27,.5)}
 dialog form{display:flex;flex-direction:column;gap:14px}
 dialog h2{font-size:26px}
@@ -186,6 +186,21 @@ dialog .lado2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 dialog .acoes{display:flex;gap:10px;justify-content:flex-end}
 dialog .botao{border-radius:8px;min-height:42px}
 dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
+.dlg-topo p{margin-top:4px}
+.nova-grade{display:grid;grid-template-columns:168px minmax(0,1fr);gap:16px;align-items:start}
+.campos-nova{display:flex;flex-direction:column;gap:12px}
+.foto-nova{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--fundo)}
+.foto-nova input{position:absolute;opacity:0;width:1px;height:1px}
+.foto-nova label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed #c9bba7;border-radius:10px;cursor:pointer;font-size:14px;color:var(--tinta-2);text-align:center;padding:10px}
+.foto-nova label:hover{border-color:var(--tinta);color:var(--tinta)}
+.foto-nova input:focus-visible+label{outline:2px solid var(--tinta)}
+.foto-nova img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto-nova button{position:absolute;left:8px;right:8px;bottom:8px;height:32px;border:0;border-radius:8px;background:rgba(35,31,27,.78);color:#fff;font-size:13px;cursor:pointer}
+.bt-nova{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border:0;border-radius:8px;background:var(--escuro);color:#fff;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.bt-nova:hover{background:#3a342d}
+.tag.nova{background:#fff3d6;color:#7a5a12}
+.remover{border:0;background:transparent;color:#9b2d22;font-size:13px;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:560px){.nova-grade{grid-template-columns:1fr}.foto-nova{width:150px}.bt-nova span{display:none}.bt-nova{width:34px;padding:0;justify-content:center}}
 
 .rolagem{overflow-x:auto;margin:0 -20px;padding:0 20px}
 .rolagem .tabela{min-width:560px}
@@ -293,6 +308,7 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
   <symbol id="i-lapis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></symbol>
   <symbol id="i-cel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
   <symbol id="i-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
   <symbol id="i-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></symbol>
 </svg>
 
@@ -319,6 +335,7 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
         <img class="mini-marca" src="img/logo-mini.webp" alt="">
         <h1 id="titulo">Visão geral</h1>
         <span class="chip" title="Na versão final, os números vêm do site de verdade"><i></i>Dados de exemplo</span>
+        <button type="button" class="bt-nova" id="nova-topo" aria-label="Nova peça">+<span> Nova peça</span></button>
         <div class="periodo" role="group" aria-label="Período">
           <button type="button" data-p="7" aria-pressed="false">7 dias</button>
           <button type="button" data-p="30" aria-pressed="true">30 dias</button>
@@ -484,16 +501,27 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
   <button type="button" data-vista="site"><svg><use href="#i-lapis"/></svg>Site</button>
 </nav>
 
-<dialog id="dlg">
+<dialog id="dlg" aria-labelledby="dlg-t">
   <form method="dialog" id="f-nova">
-    <h2>Nova peça</h2>
-    <div class="campo"><label class="rotulo" for="n-nome">Nome</label><input class="entrada" id="n-nome" required placeholder="Ex.: Colar inox de quartzo rosa"></div>
-    <div class="lado2">
-      <div class="campo"><label class="rotulo" for="n-cat">Tipo</label><select class="entrada" id="n-cat"></select></div>
-      <div class="campo"><label class="rotulo" for="n-preco">Preço (R$)</label><input class="entrada num" id="n-preco" inputmode="decimal" placeholder="0,00"></div>
+    <div class="dlg-topo"><h2 id="dlg-t">Nova peça</h2><p>Ela entra no site assim que você publicar.</p></div>
+    <div class="nova-grade">
+      <div class="foto-nova">
+        <input type="file" id="n-foto" accept="image/*">
+        <label for="n-foto" id="n-foto-l"><svg width="26" height="26"><use href="#i-camera"/></svg><span>Escolher foto</span></label>
+        <img id="n-foto-img" alt="" hidden>
+        <button type="button" id="n-foto-troca" hidden>Trocar foto</button>
+      </div>
+      <div class="campos-nova">
+        <div class="campo"><label class="rotulo" for="n-nome">Nome</label><input class="entrada" id="n-nome" required placeholder="Ex.: Colar inox"></div>
+        <div class="campo"><label class="rotulo" for="n-sub">Detalhe <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></label><input class="entrada" id="n-sub" placeholder="Ex.: Quartzo rosa e conchinhas"></div>
+        <div class="lado2">
+          <div class="campo"><label class="rotulo" for="n-cat">Tipo</label><select class="entrada" id="n-cat"></select></div>
+          <div class="campo"><label class="rotulo" for="n-preco">Preço (R$)</label><input class="entrada num" id="n-preco" inputmode="decimal" placeholder="no direct"></div>
+        </div>
+      </div>
     </div>
-    <p>Na versão final, a foto vem da galeria do celular.</p>
-    <div class="acoes"><button class="botao claro" value="cancelar" formnovalidate>Cancelar</button><button class="botao" value="ok">Adicionar</button></div>
+    <p>Sem preço, aparece “Valor no direct”.</p>
+    <div class="acoes"><button class="botao claro" value="cancelar" formnovalidate>Cancelar</button><button class="botao" value="ok">Publicar no site</button></div>
   </form>
 </dialog>
 
@@ -674,6 +702,10 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
   /* ---------- catálogo ---------- */
   var esg={p27:1,p8:1,p14:1},catF="todas",busca="";
   var itens=P.map(function(p){return {p:p,on:!esg[p.id]}});
+  function lerNovas(){try{return JSON.parse(localStorage.getItem("fiovivo-novas")||"[]")}catch(e){return []}}
+  function salvarNovas(){try{localStorage.setItem("fiovivo-novas",JSON.stringify(itens.filter(function(x){return x.nova&&x.on}).map(function(x){return x.p})));return true}catch(e){mostra("Não deu pra salvar a foto: tente uma imagem menor");return false}}
+  lerNovas().reverse().forEach(function(p){itens.unshift({p:p,on:true,nova:true})});
+  function recarregaPrevia(){try{if(doc)ifr.contentWindow.location.reload()}catch(e){}}
   (function(){var f=$("f-cat");[["todas","Todas"],["guias","Guias"],["colares","Colares"],["conjuntos","Conjuntos"],["pulseiras","Pulseiras"]].forEach(function(x){var b=el("button",null,x[1]);b.type="button";b.setAttribute("aria-pressed",x[0]==="todas");b.addEventListener("click",function(){catF=x[0];[].forEach.call(f.children,function(y){y.setAttribute("aria-pressed",y===b)});cat()});f.appendChild(b)})})();
   function conta(){$("n-tot").textContent=itens.length;var d=itens.filter(function(x){return x.on}).length;$("n-disp").textContent=d;$("n-esg").textContent=itens.length-d}
   function cat(){
@@ -681,9 +713,12 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
     itens.filter(function(x){return (catF==="todas"||x.p.cat===catF)&&(!q||(x.p.nome+" "+x.p.sub).toLowerCase().indexOf(q)>-1)}).forEach(function(x){
       var p=x.p,tr=el("tr",x.on?"":"esgotada");if(x.novo){tr.className+=" novo";x.novo=false}
       var td=el("td"),pc=el("div","peca-c");if(p.img){var im=el("img");im.src=p.img;im.alt="";im.loading="lazy";pc.appendChild(im)}else pc.appendChild(el("span","semfoto","foto"));var dv=el("div");dv.appendChild(el("b",null,p.nome));if(p.sub)dv.appendChild(el("small",null,p.sub));pc.appendChild(dv);td.appendChild(pc);tr.appendChild(td);
-      var tc=el("td","m-esc"),tg=el("span","tag");tg.style.background=CATS[p.cat].h+"40";var ii=el("i");ii.style.background=CATS[p.cat].h;tg.appendChild(ii);tg.appendChild(document.createTextNode(CATS[p.cat].n));tc.appendChild(tg);tr.appendChild(tc);
+      var tc=el("td","m-esc"),tg=el("span","tag");tg.style.background=CATS[p.cat].h+"40";var ii=el("i");ii.style.background=CATS[p.cat].h;tg.appendChild(ii);tg.appendChild(document.createTextNode(CATS[p.cat].n));tc.appendChild(tg);
+      if(x.nova){tc.appendChild(document.createTextNode(" "));tc.appendChild(el("span","tag nova","Nova"))}
+      tr.appendChild(tc);
+      if(x.nova){var rm=el("button","remover","Tirar do site");rm.type="button";rm.addEventListener("click",function(){itens=itens.filter(function(y){return y!==x});salvarNovas();cat();recarregaPrevia();mostra("Peça tirada do site")});dv.appendChild(document.createElement("br"));dv.appendChild(rm)}
       var tp=el("td"),pe=el("label","preco-ed");pe.appendChild(el("span",null,"R$"));var inp=el("input");inp.inputMode="decimal";inp.setAttribute("aria-label","Preço de "+p.nome);var v=valor(p.preco);inp.value=v?v.toFixed(2).replace(".",","):"";inp.placeholder="no direct";
-      inp.addEventListener("change",function(){var n=valor(inp.value);if(n){inp.value=n.toFixed(2).replace(".",",");p.preco=reais(n);mostra("Preço atualizado no site")}else{inp.value="";p.preco="";mostra("Vai aparecer “valor no direct”")}});
+      inp.addEventListener("change",function(){var n=valor(inp.value);if(n){inp.value=n.toFixed(2).replace(".",",");p.preco=reais(n);mostra("Preço atualizado no site")}else{inp.value="";p.preco="";mostra("Vai aparecer “valor no direct”")}if(x.nova){salvarNovas();recarregaPrevia()}});
       pe.appendChild(inp);tp.appendChild(pe);tr.appendChild(tp);
       var ts=el("td"),ch=el("label","chave"),cb=el("input");cb.type="checkbox";cb.checked=x.on;ch.appendChild(cb);ch.appendChild(el("i"));var tx=el("span",null,x.on?"Disponível":"Esgotada");ch.appendChild(tx);
       cb.addEventListener("change",function(){x.on=cb.checked;tx.textContent=x.on?"Disponível":"Esgotada";tr.classList.toggle("esgotada",!x.on);conta();mostra(x.on?"Peça de volta no site":"Peça marcada como esgotada")});
@@ -692,11 +727,28 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
   }
   $("busca").addEventListener("input",function(e){busca=e.target.value;cat()});
   ["guias","colares","conjuntos","pulseiras"].forEach(function(k){var o=el("option",null,CATS[k].n);o.value=k;$("n-cat").appendChild(o)});
-  var dlg=$("dlg");
-  $("nova").addEventListener("click",function(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
+  var dlg=$("dlg"),fotoNova="";
+  function abreNova(){$("f-nova").reset();fotoNova="";$("n-foto-img").hidden=true;$("n-foto-troca").hidden=true;$("n-foto-l").hidden=false;if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");setTimeout(function(){$("n-nome").focus()},50)}
+  $("nova").addEventListener("click",abreNova);$("nova-topo").addEventListener("click",abreNova);
+  $("n-foto-troca").addEventListener("click",function(){$("n-foto").click()});
+  /* recorta a foto em 4:5 e diminui pra 480×600, igual às outras do site */
+  $("n-foto").addEventListener("change",function(){
+    var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){var im=new Image();im.onload=function(){
+      var W=480,H=600,c=document.createElement("canvas");c.width=W;c.height=H;var k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;
+      c.getContext("2d").drawImage(im,(W-w)/2,(H-h)/2,w,h);
+      fotoNova=c.toDataURL("image/webp",.82);if(fotoNova.indexOf("data:image/webp")!==0)fotoNova=c.toDataURL("image/jpeg",.82);
+      $("n-foto-img").src=fotoNova;$("n-foto-img").hidden=false;$("n-foto-troca").hidden=false;$("n-foto-l").hidden=true};im.src=r.result};
+    r.readAsDataURL(f);
+  });
   dlg.addEventListener("close",function(){
-    if(dlg.returnValue==="ok"&&$("n-nome").value.trim()){var v=valor($("n-preco").value);itens.unshift({p:{id:"x"+Date.now(),cat:$("n-cat").value,nome:$("n-nome").value.trim(),sub:"",preco:v?reais(v):"",img:""},on:true,novo:true});catF="todas";busca="";$("busca").value="";[].forEach.call($("f-cat").children,function(y,i){y.setAttribute("aria-pressed",i===0)});cat();mostra("Peça adicionada ao site")}
-    $("f-nova").reset();
+    if(dlg.returnValue!=="ok"||!$("n-nome").value.trim())return;
+    var v=valor($("n-preco").value);
+    var x={p:{id:"n"+Date.now(),cat:$("n-cat").value,nome:$("n-nome").value.trim(),sub:$("n-sub").value.trim(),preco:v?reais(v):"",img:fotoNova},on:true,nova:true,novo:true};
+    itens.unshift(x);
+    if(!salvarNovas()){x.p.img="";salvarNovas()}
+    catF="todas";busca="";$("busca").value="";[].forEach.call($("f-cat").children,function(y,i){y.setAttribute("aria-pressed",i===0)});
+    vai("cat");cat();recarregaPrevia();mostra("“"+x.p.nome+"” publicada no site");
   });
 
   /* redesenha gráficos ao trocar de tela ou redimensionar */

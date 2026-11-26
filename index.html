@@ -410,6 +410,29 @@ footer .previa{font-size:13px}
 <div id="aviso" role="status" aria-live="polite"></div>
 
 <script>
+/* Peças novas cadastradas no painel (prévia: ficam salvas neste navegador). Roda antes do script do pedido. */
+(function(){
+  var novas=[];try{novas=JSON.parse(localStorage.getItem("fiovivo-novas")||"[]")}catch(e){}
+  if(!novas.length)return;
+  var st=document.createElement("style");st.textContent=".peca .foto{position:relative}.peca .novidade{position:absolute;left:8px;top:8px;z-index:1}";document.head.appendChild(st);
+  novas.forEach(function(p){
+    var g=document.getElementById("g-"+p.cat);if(!g)return;var base=g.querySelector(".peca");if(!base)return;
+    var a=base.cloneNode(true),im=a.querySelector("img"),info=a.querySelector(".info"),h=a.querySelector("h4"),sub=a.querySelector(".info>p"),pr=a.querySelector(".preco"),b=a.querySelector(".pedir");
+    im.src=p.img||"img/logo.webp";im.alt=p.nome+(p.sub?", "+p.sub.toLowerCase():"");im.loading="eager";
+    h.textContent=p.nome;
+    if(p.sub){if(!sub){sub=document.createElement("p");h.after(sub)}sub.textContent=p.sub}else if(sub)sub.remove();
+    pr.textContent=p.preco||"Valor no direct";pr.className="preco"+(p.preco?"":" consulta");
+    b.setAttribute("data-id",p.id);b.setAttribute("data-peca",p.nome+(p.sub?", "+p.sub.toLowerCase():""));b.setAttribute("data-preco",p.preco||"");
+    var e=document.createElement("span");e.className="etiqueta novidade";e.textContent="Novidade";a.querySelector(".foto").appendChild(e);
+    g.insertBefore(a,g.firstChild);
+    var n=g.querySelectorAll(".peca").length,mb=document.querySelector('.mais button[aria-controls="g-'+p.cat+'"]');
+    if(mb){mb.setAttribute("data-n",n);mb.textContent="Ver todas as "+n+" peças de "+p.cat}
+    var c=document.querySelector('.categorias a[href="#'+p.cat+'"] small');if(c)c.textContent=n;
+  });
+  var tot=document.querySelectorAll(".peca").length,d=document.querySelectorAll(".dados li span");d.forEach(function(x){if(/no catálogo/.test(x.textContent))x.textContent=tot+" no catálogo"});
+})();
+</script>
+<script>
 (function(){
   document.querySelectorAll(".mais button").forEach(function(b){
     var g=document.getElementById(b.getAttribute("aria-controls")),n=b.getAttribute("data-n"),cat=b.getAttribute("data-cat");
