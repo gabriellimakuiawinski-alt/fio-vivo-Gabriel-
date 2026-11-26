@@ -409,27 +409,48 @@ footer .previa{font-size:13px}
 <button type="button" id="ver-pedido" hidden></button>
 <div id="aviso" role="status" aria-live="polite"></div>
 
+<script src="loja-dados.js"></script>
 <script>
-/* Peças novas cadastradas no painel (prévia: ficam salvas neste navegador). Roda antes do script do pedido. */
+/* Aplica o que a Liz mudou no painel: peças novas, fotos, ordem, desconto, destaques e esgotadas.
+   Roda antes do script do pedido, que liga os botões. */
 (function(){
-  var novas=[];try{novas=JSON.parse(localStorage.getItem("fiovivo-novas")||"[]")}catch(e){}
-  if(!novas.length)return;
-  var st=document.createElement("style");st.textContent=".peca .foto{position:relative}.peca .novidade{position:absolute;left:8px;top:8px;z-index:1}";document.head.appendChild(st);
-  novas.forEach(function(p){
-    var g=document.getElementById("g-"+p.cat);if(!g)return;var base=g.querySelector(".peca");if(!base)return;
-    var a=base.cloneNode(true),im=a.querySelector("img"),info=a.querySelector(".info"),h=a.querySelector("h4"),sub=a.querySelector(".info>p"),pr=a.querySelector(".preco"),b=a.querySelector(".pedir");
-    im.src=p.img||"img/logo.webp";im.alt=p.nome+(p.sub?", "+p.sub.toLowerCase():"");im.loading="eager";
+  if(!window.FV)return;
+  var d=FV.ler();if(!d.novas.length&&!Object.keys(d.edits).length&&!d.esgot.length&&!d.ordem.length)return;
+  var st=document.createElement("style");st.textContent=".peca .foto{position:relative}.peca .novidade{position:absolute;left:8px;top:8px;z-index:2}.pedir:disabled{opacity:.45;cursor:not-allowed}.destaques{background:var(--papel)}.destaques .grade{margin-top:28px}";document.head.appendChild(st);
+  var base=[],modelo=null;
+  document.querySelectorAll(".grade[id^=g-]").forEach(function(g){var cat=g.id.slice(2);
+    g.querySelectorAll(".peca").forEach(function(a){if(!modelo)modelo=a.cloneNode(true);var b=a.querySelector(".pedir"),sub=a.querySelector(".info>p");
+      base.push({id:b.getAttribute("data-id"),cat:cat,nome:a.querySelector("h4").textContent,sub:sub?sub.textContent:"",preco:b.getAttribute("data-preco")||"",img:a.querySelector(".foto img").getAttribute("src")})})});
+  if(!modelo)return;
+  var lista=FV.monta(base);
+  function card(p,i){
+    var a=modelo.cloneNode(true),info=a.querySelector(".info"),h=a.querySelector("h4"),sub=a.querySelector(".info>p"),pr=a.querySelector(".preco"),b=a.querySelector(".pedir"),nomeC=p.nome+(p.sub?", "+p.sub.toLowerCase():"");
+    a.style.setProperty("--i",i+1);
     h.textContent=p.nome;
     if(p.sub){if(!sub){sub=document.createElement("p");h.after(sub)}sub.textContent=p.sub}else if(sub)sub.remove();
-    pr.textContent=p.preco||"Valor no direct";pr.className="preco"+(p.preco?"":" consulta");
-    b.setAttribute("data-id",p.id);b.setAttribute("data-peca",p.nome+(p.sub?", "+p.sub.toLowerCase():""));b.setAttribute("data-preco",p.preco||"");
-    var e=document.createElement("span");e.className="etiqueta novidade";e.textContent="Novidade";a.querySelector(".foto").appendChild(e);
-    g.insertBefore(a,g.firstChild);
-    var n=g.querySelectorAll(".peca").length,mb=document.querySelector('.mais button[aria-controls="g-'+p.cat+'"]');
-    if(mb){mb.setAttribute("data-n",n);mb.textContent="Ver todas as "+n+" peças de "+p.cat}
-    var c=document.querySelector('.categorias a[href="#'+p.cat+'"] small');if(c)c.textContent=n;
+    FV.precoHTML(pr,p);pr.className="preco"+(p.valor==null?" consulta":"");
+    b.setAttribute("data-id",p.id);b.setAttribute("data-peca",nomeC);b.setAttribute("data-preco",p.precoFinal);
+    if(p.on===false){b.disabled=true;b.textContent="Esgotada";b.classList.add("esg")}
+    var foto=a.querySelector(".foto");FV.carrossel(foto,p,nomeC);
+    if(p.nova){var e=document.createElement("span");e.className="etiqueta novidade";e.textContent="Novidade";foto.appendChild(e)}
+    return a;
+  }
+  document.querySelectorAll(".grade[id^=g-]").forEach(function(g){var cat=g.id.slice(2);
+    while(g.firstChild)g.removeChild(g.firstChild);
+    var doCat=lista.filter(function(p){return p.cat===cat});
+    doCat.forEach(function(p,i){g.appendChild(card(p,i))});
+    var n=doCat.length,mb=document.querySelector('.mais button[aria-controls="'+g.id+'"]');
+    if(mb){mb.setAttribute("data-n",n);mb.textContent="Ver todas as "+n+" peças de "+cat}
+    var c=document.querySelector('.categorias a[href="#'+cat+'"] small');if(c)c.textContent=n;
   });
-  var tot=document.querySelectorAll(".peca").length,d=document.querySelectorAll(".dados li span");d.forEach(function(x){if(/no catálogo/.test(x.textContent))x.textContent=tot+" no catálogo"});
+  var dest=lista.filter(function(p){return p.destaque});
+  if(dest.length){
+    var sec=document.createElement("section");sec.className="destaques";sec.id="destaques";
+    sec.innerHTML='<div class="wrap"><div class="titulo"><h2>Destaques</h2><p>As peças que a Liz escolheu pra você ver primeiro.</p></div><div class="grade"></div></div>';
+    var gd=sec.querySelector(".grade");dest.forEach(function(p,i){gd.appendChild(card(p,i))});
+    var ref=document.querySelector(".lados")||document.getElementById("pecas");ref.parentNode.insertBefore(sec,ref);
+  }
+  var tot=lista.length;document.querySelectorAll(".dados li span").forEach(function(x){if(/no catálogo/.test(x.textContent))x.textContent=tot+" no catálogo"});
 })();
 </script>
 <script>
@@ -515,6 +536,7 @@ footer .previa{font-size:13px}
     verPedido.hidden=!pecas.length;
     verPedido.textContent="Ver pedido ("+pecas.length+(pecas.length>1?" peças)":" peça)");
     document.querySelectorAll(".pedir").forEach(function(b){
+      if(b.disabled)return;
       var tem=pecas.some(function(p){return p.id===b.getAttribute("data-id")});
       b.classList.toggle("no-pedido",tem);b.textContent=tem?"Remover do pedido":"Adicionar ao pedido";b.setAttribute("aria-pressed",tem);
     });

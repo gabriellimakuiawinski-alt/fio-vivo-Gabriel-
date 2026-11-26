@@ -187,20 +187,54 @@ dialog .acoes{display:flex;gap:10px;justify-content:flex-end}
 dialog .botao{border-radius:8px;min-height:42px}
 dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
 .dlg-topo p{margin-top:4px}
-.nova-grade{display:grid;grid-template-columns:168px minmax(0,1fr);gap:16px;align-items:start}
+.nova-grade{display:flex;flex-direction:column;gap:14px}
+.fotos-ed{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.fth{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--fundo)}
+.fth img{width:100%;height:100%;object-fit:cover;display:block}
+.fth .capa{position:absolute;left:6px;top:6px;background:var(--escuro);color:#fff;font-size:11px;font-weight:500;padding:2px 6px;border-radius:4px}
+.fth .ctl{position:absolute;left:4px;right:4px;bottom:4px;display:flex;justify-content:space-between;gap:4px}
+.fth .ctl button{width:26px;height:26px;border:0;border-radius:6px;background:rgba(35,31,27,.78);color:#fff;font-size:14px;line-height:1;cursor:pointer}
+.fth .ctl button:disabled{opacity:.3;cursor:default}
+.fth .ctl .x{margin-left:auto;background:rgba(155,45,34,.9)}
+.add-foto{position:relative;aspect-ratio:4/5;border-radius:8px}
+.add-foto input{position:absolute;opacity:0;width:1px;height:1px}
+.add-foto label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed #c9bba7;border-radius:8px;cursor:pointer;font-size:13px;color:var(--tinta-2);text-align:center;padding:6px;line-height:1.2}
+.add-foto label:hover{border-color:var(--tinta);color:var(--tinta)}
+.add-foto input:focus-visible+label{outline:2px solid var(--tinta)}
 .campos-nova{display:flex;flex-direction:column;gap:12px}
-.foto-nova{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--fundo)}
-.foto-nova input{position:absolute;opacity:0;width:1px;height:1px}
-.foto-nova label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed #c9bba7;border-radius:10px;cursor:pointer;font-size:14px;color:var(--tinta-2);text-align:center;padding:10px}
-.foto-nova label:hover{border-color:var(--tinta);color:var(--tinta)}
-.foto-nova input:focus-visible+label{outline:2px solid var(--tinta)}
-.foto-nova img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.foto-nova button{position:absolute;left:8px;right:8px;bottom:8px;height:32px;border:0;border-radius:8px;background:rgba(35,31,27,.78);color:#fff;font-size:13px;cursor:pointer}
+.descontos{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.descontos label{cursor:pointer}
+.descontos input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.descontos span{display:inline-flex;align-items:center;height:34px;padding:0 12px;border:1px solid var(--linha);border-radius:17px;background:#fff;font-size:14px}
+.descontos input:checked+span{background:var(--escuro);border-color:var(--escuro);color:#fff}
+.descontos input:focus-visible+span{outline:2px solid var(--tinta)}
+.descontos .outro{width:74px;height:34px;border:1px solid var(--linha);border-radius:17px;padding:0 10px;font-size:14px;background:#fff}
+.sai{font-size:14px;color:var(--tinta-2);min-height:21px}
+.sai b{color:#3f6a2f;font-weight:500}
+.sai s{margin:0 4px}
+.dlg-sec{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2);padding-top:12px;border-top:1px solid var(--linha)}
+dialog .acoes .excluir{margin-right:auto;background:transparent;border-color:transparent;color:#9b2d22;padding:0 6px}
+dialog .acoes .excluir:hover{background:#f7e2df}
+dialog .acoes .excluir[hidden]{display:none}
+.ord{display:inline-flex;flex-direction:column;gap:2px}
+.ord button{width:26px;height:20px;border:1px solid var(--linha);border-radius:5px;background:#fff;font-size:10px;line-height:1;cursor:pointer;color:var(--tinta-2)}
+.ord button:hover:not(:disabled){border-color:var(--tinta);color:var(--tinta)}
+.ord button:disabled{opacity:.35;cursor:default}
+.editar{height:32px;padding:0 12px;border:1px solid var(--linha);border-radius:8px;background:#fff;font-size:13px;cursor:pointer}
+.editar:hover{border-color:var(--tinta)}
+.acoes-l{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.qtd-fotos{position:absolute;right:-4px;bottom:-4px;background:var(--escuro);color:#fff;font-size:10px;font-weight:600;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid var(--card)}
+.peca-c .th{position:relative;flex:none}
+.tag.desc{background:#f7e2df;color:#9b2d22}
+.tag.dest{background:#fff3d6;color:#7a5a12}
+.preco-c{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+dialog .chave{white-space:normal;align-items:flex-start;line-height:1.35}
+dialog .chave i{margin-top:1px}
 .bt-nova{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border:0;border-radius:8px;background:var(--escuro);color:#fff;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
 .bt-nova:hover{background:#3a342d}
 .tag.nova{background:#fff3d6;color:#7a5a12}
 .remover{border:0;background:transparent;color:#9b2d22;font-size:13px;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:560px){.nova-grade{grid-template-columns:1fr}.foto-nova{width:150px}.bt-nova span{display:none}.bt-nova{width:34px;padding:0;justify-content:center}}
+@media (max-width:560px){.fotos-ed{grid-template-columns:repeat(3,1fr)}.bt-nova span{display:none}.bt-nova{width:34px;padding:0;justify-content:center}.t-cat .acoes-l{grid-column:1 / -1;justify-content:flex-start}.t-cat tr{grid-template-columns:auto 1fr}}
 
 .rolagem{overflow-x:auto;margin:0 -20px;padding:0 20px}
 .rolagem .tabela{min-width:560px}
@@ -429,14 +463,14 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
       <!-- CATÁLOGO -->
       <section class="vista" id="v-cat" hidden>
         <div class="card">
-          <div class="card-topo"><div><h3>Suas peças</h3><p class="sub">Mudou o preço ou acabou uma peça? Muda aqui e o site atualiza sozinho.</p></div></div>
+          <div class="card-topo"><div><h3>Suas peças</h3><p class="sub">Mude preço, fotos, desconto e a ordem das peças. O site atualiza sozinho.</p></div></div>
           <div class="acoes-cat">
             <label class="busca"><svg><use href="#i-lupa"/></svg><input id="busca" type="search" placeholder="Buscar peça" aria-label="Buscar peça"></label>
             <div class="filtro-tab" id="f-cat"></div>
             <button class="botao" type="button" id="nova" style="margin-left:auto">+ Nova peça</button>
           </div>
           <div class="resumo-cat" style="margin-top:14px"><span><b id="n-tot">0</b> peças</span><span><b id="n-disp">0</b> disponíveis</span><span><b id="n-esg">0</b> esgotadas</span></div>
-          <div class="rolagem"><table class="tabela t-cat"><thead><tr><th>Peça</th><th>Tipo</th><th>Preço</th><th>No site</th></tr></thead><tbody id="t-cat"></tbody></table></div>
+          <div class="rolagem"><table class="tabela t-cat"><thead><tr><th>Peça</th><th class="m-esc">Tipo</th><th>Preço</th><th>No site</th><th class="dir">Ordem e edição</th></tr></thead><tbody id="t-cat"></tbody></table></div>
         </div>
       </section>
 
@@ -502,32 +536,36 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
 </nav>
 
 <dialog id="dlg" aria-labelledby="dlg-t">
-  <form method="dialog" id="f-nova">
-    <div class="dlg-topo"><h2 id="dlg-t">Nova peça</h2><p>Ela entra no site assim que você publicar.</p></div>
+  <form method="dialog" id="f-nova" novalidate>
+    <div class="dlg-topo"><h2 id="dlg-t">Nova peça</h2><p id="dlg-sub">Ela entra no site assim que você publicar.</p></div>
     <div class="nova-grade">
-      <div class="foto-nova">
-        <input type="file" id="n-foto" accept="image/*">
-        <label for="n-foto" id="n-foto-l"><svg width="26" height="26"><use href="#i-camera"/></svg><span>Escolher foto</span></label>
-        <img id="n-foto-img" alt="" hidden>
-        <button type="button" id="n-foto-troca" hidden>Trocar foto</button>
-      </div>
+      <div class="dlg-sec" style="border:0;padding:0">Fotos <span style="text-transform:none;letter-spacing:0;font-weight:400">· a primeira é a capa, até 6</span></div>
+      <div class="fotos-ed" id="fotos-ed"></div>
       <div class="campos-nova">
-        <div class="campo"><label class="rotulo" for="n-nome">Nome</label><input class="entrada" id="n-nome" required placeholder="Ex.: Colar inox"></div>
+        <div class="campo"><label class="rotulo" for="n-nome">Nome</label><input class="entrada" id="n-nome" placeholder="Ex.: Colar inox"></div>
         <div class="campo"><label class="rotulo" for="n-sub">Detalhe <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></label><input class="entrada" id="n-sub" placeholder="Ex.: Quartzo rosa e conchinhas"></div>
+        <div class="dlg-sec">Onde aparece no site</div>
         <div class="lado2">
-          <div class="campo"><label class="rotulo" for="n-cat">Tipo</label><select class="entrada" id="n-cat"></select></div>
-          <div class="campo"><label class="rotulo" for="n-preco">Preço (R$)</label><input class="entrada num" id="n-preco" inputmode="decimal" placeholder="no direct"></div>
+          <div class="campo"><label class="rotulo" for="n-cat">Seção</label><select class="entrada" id="n-cat"></select></div>
+          <div class="campo"><label class="rotulo" for="n-pos">Posição</label><select class="entrada" id="n-pos"></select></div>
+        </div>
+        <label class="chave"><input type="checkbox" id="n-dest"><i></i><span>Mostrar também em <b style="font-weight:500">Destaques</b>, no começo do site</span></label>
+        <div class="dlg-sec">Preço e desconto</div>
+        <div class="campo"><label class="rotulo" for="n-preco">Preço (R$)</label><input class="entrada num" id="n-preco" inputmode="decimal" placeholder="Vazio = valor no direct"></div>
+        <div class="campo"><span class="rotulo" id="r-desc">Desconto</span>
+          <div class="descontos" role="radiogroup" aria-labelledby="r-desc" id="descontos"></div>
+          <div class="sai" id="sai"></div>
         </div>
       </div>
     </div>
-    <p>Sem preço, aparece “Valor no direct”.</p>
-    <div class="acoes"><button class="botao claro" value="cancelar" formnovalidate>Cancelar</button><button class="botao" value="ok">Publicar no site</button></div>
+    <div class="acoes"><button class="botao excluir" type="button" id="n-excluir" hidden>Excluir peça</button><button class="botao claro" value="cancelar" formnovalidate>Cancelar</button><button class="botao" value="ok" id="n-ok">Publicar no site</button></div>
   </form>
 </dialog>
 
 <div id="aviso" role="status" aria-live="polite"></div>
 
 <script src="pecas.js"></script>
+<script src="loja-dados.js"></script>
 <script>
 (function(){
   var P=window.PECAS||[];
@@ -700,55 +738,117 @@ dialog p{margin:0;font-size:13px;color:var(--tinta-2)}
   });
 
   /* ---------- catálogo ---------- */
-  var esg={p27:1,p8:1,p14:1},catF="todas",busca="";
-  var itens=P.map(function(p){return {p:p,on:!esg[p.id]}});
-  function lerNovas(){try{return JSON.parse(localStorage.getItem("fiovivo-novas")||"[]")}catch(e){return []}}
-  function salvarNovas(){try{localStorage.setItem("fiovivo-novas",JSON.stringify(itens.filter(function(x){return x.nova&&x.on}).map(function(x){return x.p})));return true}catch(e){mostra("Não deu pra salvar a foto: tente uma imagem menor");return false}}
-  lerNovas().reverse().forEach(function(p){itens.unshift({p:p,on:true,nova:true})});
+  var catF="todas",busca="";
+  var itens=FV.monta(P);
+  function salvar(){var ok=FV.salva(itens,P);if(!ok)mostra("Não coube no navegador: tente fotos menores");return ok}
   function recarregaPrevia(){try{if(doc)ifr.contentWindow.location.reload()}catch(e){}}
+  function nomeC(p){return p.nome+(p.sub?", "+p.sub.toLowerCase():"")}
   (function(){var f=$("f-cat");[["todas","Todas"],["guias","Guias"],["colares","Colares"],["conjuntos","Conjuntos"],["pulseiras","Pulseiras"]].forEach(function(x){var b=el("button",null,x[1]);b.type="button";b.setAttribute("aria-pressed",x[0]==="todas");b.addEventListener("click",function(){catF=x[0];[].forEach.call(f.children,function(y){y.setAttribute("aria-pressed",y===b)});cat()});f.appendChild(b)})})();
   function conta(){$("n-tot").textContent=itens.length;var d=itens.filter(function(x){return x.on}).length;$("n-disp").textContent=d;$("n-esg").textContent=itens.length-d}
+  function vizinho(p,dir){var mesmos=itens.filter(function(x){return x.cat===p.cat}),k=mesmos.indexOf(p);return mesmos[k+dir]}
+  function move(p,dir){var o=vizinho(p,dir);if(!o)return;var a=itens.indexOf(p),b=itens.indexOf(o);itens[a]=o;itens[b]=p;salvar();cat();recarregaPrevia();mostra(dir<0?"Subiu uma posição no site":"Desceu uma posição no site")}
+  function tagCat(k){var tg=el("span","tag");tg.style.background=CATS[k].h+"40";var ii=el("i");ii.style.background=CATS[k].h;tg.appendChild(ii);tg.appendChild(document.createTextNode(CATS[k].n));return tg}
   function cat(){
     var t=$("t-cat");t.textContent="";var q=busca.toLowerCase();
-    itens.filter(function(x){return (catF==="todas"||x.p.cat===catF)&&(!q||(x.p.nome+" "+x.p.sub).toLowerCase().indexOf(q)>-1)}).forEach(function(x){
-      var p=x.p,tr=el("tr",x.on?"":"esgotada");if(x.novo){tr.className+=" novo";x.novo=false}
-      var td=el("td"),pc=el("div","peca-c");if(p.img){var im=el("img");im.src=p.img;im.alt="";im.loading="lazy";pc.appendChild(im)}else pc.appendChild(el("span","semfoto","foto"));var dv=el("div");dv.appendChild(el("b",null,p.nome));if(p.sub)dv.appendChild(el("small",null,p.sub));pc.appendChild(dv);td.appendChild(pc);tr.appendChild(td);
-      var tc=el("td","m-esc"),tg=el("span","tag");tg.style.background=CATS[p.cat].h+"40";var ii=el("i");ii.style.background=CATS[p.cat].h;tg.appendChild(ii);tg.appendChild(document.createTextNode(CATS[p.cat].n));tc.appendChild(tg);
-      if(x.nova){tc.appendChild(document.createTextNode(" "));tc.appendChild(el("span","tag nova","Nova"))}
-      tr.appendChild(tc);
-      if(x.nova){var rm=el("button","remover","Tirar do site");rm.type="button";rm.addEventListener("click",function(){itens=itens.filter(function(y){return y!==x});salvarNovas();cat();recarregaPrevia();mostra("Peça tirada do site")});dv.appendChild(document.createElement("br"));dv.appendChild(rm)}
-      var tp=el("td"),pe=el("label","preco-ed");pe.appendChild(el("span",null,"R$"));var inp=el("input");inp.inputMode="decimal";inp.setAttribute("aria-label","Preço de "+p.nome);var v=valor(p.preco);inp.value=v?v.toFixed(2).replace(".",","):"";inp.placeholder="no direct";
-      inp.addEventListener("change",function(){var n=valor(inp.value);if(n){inp.value=n.toFixed(2).replace(".",",");p.preco=reais(n);mostra("Preço atualizado no site")}else{inp.value="";p.preco="";mostra("Vai aparecer “valor no direct”")}if(x.nova){salvarNovas();recarregaPrevia()}});
-      pe.appendChild(inp);tp.appendChild(pe);tr.appendChild(tp);
-      var ts=el("td"),ch=el("label","chave"),cb=el("input");cb.type="checkbox";cb.checked=x.on;ch.appendChild(cb);ch.appendChild(el("i"));var tx=el("span",null,x.on?"Disponível":"Esgotada");ch.appendChild(tx);
-      cb.addEventListener("change",function(){x.on=cb.checked;tx.textContent=x.on?"Disponível":"Esgotada";tr.classList.toggle("esgotada",!x.on);conta();mostra(x.on?"Peça de volta no site":"Peça marcada como esgotada")});
-      ts.appendChild(ch);tr.appendChild(ts);t.appendChild(tr)});
+    itens.filter(function(x){return (catF==="todas"||x.cat===catF)&&(!q||(x.nome+" "+x.sub).toLowerCase().indexOf(q)>-1)}).forEach(function(p){
+      var tr=el("tr",p.on?"":"esgotada");if(p._novo){tr.className+=" novo";p._novo=false}
+      var td=el("td"),pc=el("div","peca-c"),th=el("span","th");
+      if(p.img){var im=el("img");im.src=p.img;im.alt="";im.loading="lazy";th.appendChild(im)}else th.appendChild(el("span","semfoto","foto"));
+      if(p.fotos.length>1)th.appendChild(el("span","qtd-fotos",p.fotos.length));
+      pc.appendChild(th);var dv=el("div");dv.appendChild(el("b",null,p.nome));if(p.sub)dv.appendChild(el("small",null,p.sub));
+      var tags=el("div");tags.style.cssText="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px";
+      if(p.nova)tags.appendChild(el("span","tag nova","Nova"));if(p.destaque)tags.appendChild(el("span","tag dest","Destaque"));
+      if(tags.childNodes.length)dv.appendChild(tags);
+      pc.appendChild(dv);td.appendChild(pc);tr.appendChild(td);
+      var tc=el("td","m-esc");tc.appendChild(tagCat(p.cat));tr.appendChild(tc);
+      var tp=el("td"),pcx=el("div","preco-c"),pe=el("label","preco-ed");pe.appendChild(el("span",null,"R$"));var inp=el("input");inp.inputMode="decimal";inp.setAttribute("aria-label","Preço de "+p.nome);inp.value=p.valor!=null?p.valor.toFixed(2).replace(".",","):"";inp.placeholder="no direct";
+      inp.addEventListener("change",function(){var n=valor(inp.value);p.preco=n?reais(n):"";recalc(p);salvar();cat();recarregaPrevia();mostra(n?"Preço atualizado no site":"Vai aparecer “valor no direct”")});
+      pe.appendChild(inp);pcx.appendChild(pe);
+      if(p.desconto&&p.valor!=null)pcx.appendChild(el("span","tag desc","−"+p.desconto+"% · "+p.precoFinal));
+      tp.appendChild(pcx);tr.appendChild(tp);
+      var ts=el("td"),ch=el("label","chave"),cb=el("input");cb.type="checkbox";cb.checked=p.on;ch.appendChild(cb);ch.appendChild(el("i"));var tx=el("span",null,p.on?"Disponível":"Esgotada");ch.appendChild(tx);
+      cb.addEventListener("change",function(){p.on=cb.checked;tx.textContent=p.on?"Disponível":"Esgotada";tr.classList.toggle("esgotada",!p.on);conta();salvar();recarregaPrevia();mostra(p.on?"Peça de volta no site":"Peça marcada como esgotada")});
+      ts.appendChild(ch);tr.appendChild(ts);
+      var ta=el("td"),al=el("div","acoes-l"),ord=el("div","ord"),up=el("button",null,"▲"),dn=el("button",null,"▼");
+      up.type=dn.type="button";up.setAttribute("aria-label","Mais pra frente no site");dn.setAttribute("aria-label","Mais pra trás no site");up.title="Mais pra frente";dn.title="Mais pra trás";
+      up.disabled=!vizinho(p,-1);dn.disabled=!vizinho(p,1);
+      up.addEventListener("click",function(){move(p,-1)});dn.addEventListener("click",function(){move(p,1)});
+      ord.appendChild(up);ord.appendChild(dn);al.appendChild(ord);
+      var ed=el("button","editar","Editar");ed.type="button";ed.addEventListener("click",function(){abre(p)});al.appendChild(ed);
+      ta.appendChild(al);tr.appendChild(ta);
+      t.appendChild(tr)});
     conta();
   }
+  function recalc(p){var v=valor(p.preco);p.valor=v;p.valorFinal=v==null?null:Math.round(v*(100-(p.desconto||0)))/100;p.precoFinal=p.valorFinal==null?"":reais(p.valorFinal);p.img=p.fotos[0]||""}
   $("busca").addEventListener("input",function(e){busca=e.target.value;cat()});
   ["guias","colares","conjuntos","pulseiras"].forEach(function(k){var o=el("option",null,CATS[k].n);o.value=k;$("n-cat").appendChild(o)});
-  var dlg=$("dlg"),fotoNova="";
-  function abreNova(){$("f-nova").reset();fotoNova="";$("n-foto-img").hidden=true;$("n-foto-troca").hidden=true;$("n-foto-l").hidden=false;if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");setTimeout(function(){$("n-nome").focus()},50)}
-  $("nova").addEventListener("click",abreNova);$("nova-topo").addEventListener("click",abreNova);
-  $("n-foto-troca").addEventListener("click",function(){$("n-foto").click()});
-  /* recorta a foto em 4:5 e diminui pra 480×600, igual às outras do site */
-  $("n-foto").addEventListener("change",function(){
-    var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();
-    r.onload=function(){var im=new Image();im.onload=function(){
+
+  /* ---------- janela de nova peça / editar ---------- */
+  var dlg=$("dlg"),edit=null,fotos=[],desc=0;
+  var DESC=[0,10,15,20,30];
+  (function(){var box=$("descontos");DESC.forEach(function(d){var l=el("label"),ip=el("input");ip.type="radio";ip.name="desc";ip.value=d;var sp=el("span",null,d?d+"%":"Sem desconto");l.appendChild(ip);l.appendChild(sp);box.appendChild(l);ip.addEventListener("change",function(){desc=d;$("n-desc-outro").value="";sai()})});
+    var o=el("input","outro num");o.id="n-desc-outro";o.inputMode="numeric";o.placeholder="Outro %";o.setAttribute("aria-label","Outro desconto em %");o.addEventListener("input",function(){var n=parseInt(o.value,10);if(n>0&&n<100){desc=n;box.querySelectorAll("input[type=radio]").forEach(function(r){r.checked=false})}else if(!o.value){desc=0;box.querySelector("input[value='0']").checked=true}sai()});box.appendChild(o)})();
+  function marcaDesc(){var r=$("descontos").querySelector("input[value='"+desc+"']");$("n-desc-outro").value="";if(r)r.checked=true;else{$("descontos").querySelectorAll("input[type=radio]").forEach(function(x){x.checked=false});$("n-desc-outro").value=desc}}
+  function sai(){var v=valor($("n-preco").value),o=$("sai");o.textContent="";if(!v){o.textContent=desc?"Coloque o preço pra aplicar o desconto.":"";return}
+    if(!desc){o.textContent="No site: "+reais(v);return}
+    o.appendChild(document.createTextNode("No site:"));var s2=el("s",null,reais(v));o.appendChild(s2);var b=el("b",null,reais(Math.round(v*(100-desc))/100));o.appendChild(b);o.appendChild(document.createTextNode(" · economia de "+reais(v-Math.round(v*(100-desc))/100)))}
+  $("n-preco").addEventListener("input",sai);
+  function desenhaFotos(){
+    var g=$("fotos-ed");g.textContent="";
+    fotos.forEach(function(src,i){var d=el("div","fth"),im=el("img");im.src=src;im.alt="Foto "+(i+1);d.appendChild(im);if(!i)d.appendChild(el("span","capa","Capa"));
+      var c=el("div","ctl"),e=el("button",null,"‹"),r=el("button",null,"›"),x=el("button","x","×");e.type=r.type=x.type="button";
+      e.setAttribute("aria-label","Mover foto pra antes");r.setAttribute("aria-label","Mover foto pra depois");x.setAttribute("aria-label","Tirar foto");
+      e.disabled=!i;r.disabled=i===fotos.length-1;
+      e.addEventListener("click",function(){var t=fotos[i-1];fotos[i-1]=fotos[i];fotos[i]=t;desenhaFotos()});
+      r.addEventListener("click",function(){var t=fotos[i+1];fotos[i+1]=fotos[i];fotos[i]=t;desenhaFotos()});
+      x.addEventListener("click",function(){fotos.splice(i,1);desenhaFotos()});
+      c.appendChild(e);c.appendChild(r);c.appendChild(x);d.appendChild(c);g.appendChild(d)});
+    if(fotos.length<6){var a=el("div","add-foto"),ip=el("input");ip.type="file";ip.accept="image/*";ip.multiple=true;ip.id="n-fotos";var lb=el("label");lb.htmlFor="n-fotos";lb.innerHTML='<svg width="24" height="24"><use href="#i-camera"/></svg>';lb.appendChild(el("span",null,fotos.length?"Mais fotos":"Escolher fotos"));
+      ip.addEventListener("change",function(){var fs=[].slice.call(ip.files||[],0,6-fotos.length);var falta=fs.length;fs.forEach(function(f){prepara(f,function(u){if(u)fotos.push(u);if(--falta===0)desenhaFotos()})})});
+      a.appendChild(ip);a.appendChild(lb);g.appendChild(a)}
+  }
+  /* recorta em 4:5 e diminui pra 480×600, igual às outras fotos do site */
+  function prepara(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
       var W=480,H=600,c=document.createElement("canvas");c.width=W;c.height=H;var k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;
-      c.getContext("2d").drawImage(im,(W-w)/2,(H-h)/2,w,h);
-      fotoNova=c.toDataURL("image/webp",.82);if(fotoNova.indexOf("data:image/webp")!==0)fotoNova=c.toDataURL("image/jpeg",.82);
-      $("n-foto-img").src=fotoNova;$("n-foto-img").hidden=false;$("n-foto-troca").hidden=false;$("n-foto-l").hidden=true};im.src=r.result};
-    r.readAsDataURL(f);
-  });
+      c.getContext("2d").drawImage(im,(W-w)/2,(H-h)/2,w,h);var u=c.toDataURL("image/webp",.8);if(u.indexOf("data:image/webp")!==0)u=c.toDataURL("image/jpeg",.8);cb(u)};im.onerror=function(){cb(null)};im.src=r.result};r.onerror=function(){cb(null)};r.readAsDataURL(f)}
+  function posicoes(manter){
+    var sel=$("n-pos"),c=$("n-cat").value,outros=itens.filter(function(x){return x.cat===c&&x!==edit}),atual=0;
+    if(edit&&edit.cat===c){var mesmos=itens.filter(function(x){return x.cat===c});atual=mesmos.indexOf(edit)}
+    sel.textContent="";
+    var o=el("option",null,"1º · no começo da seção");o.value="0";sel.appendChild(o);
+    outros.forEach(function(x,i){var op=el("option",null,(i+2)+"º · depois de "+nomeC(x));op.value=String(i+1);sel.appendChild(op)});
+    sel.value=String(manter&&edit&&edit.cat===c?atual:0);
+  }
+  $("n-cat").addEventListener("change",function(){posicoes(false)});
+  function abre(p){
+    edit=p||null;$("f-nova").reset();
+    $("dlg-t").textContent=p?"Editar peça":"Nova peça";$("dlg-sub").textContent=p?"As mudanças vão pro site quando você salvar.":"Ela entra no site assim que você publicar.";
+    $("n-ok").textContent=p?"Salvar":"Publicar no site";$("n-excluir").hidden=!(p&&p.nova);
+    fotos=p?p.fotos.slice():[];desc=p?p.desconto||0:0;
+    $("n-nome").value=p?p.nome:"";$("n-sub").value=p?p.sub||"":"";$("n-cat").value=p?p.cat:(catF!=="todas"?catF:"guias");
+    $("n-preco").value=p&&p.valor!=null?p.valor.toFixed(2).replace(".",","):"";$("n-dest").checked=!!(p&&p.destaque);
+    marcaDesc();desenhaFotos();posicoes(true);sai();
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+    setTimeout(function(){$("n-nome").focus()},50);
+  }
+  $("nova").addEventListener("click",function(){abre()});$("nova-topo").addEventListener("click",function(){abre()});
+  $("n-excluir").addEventListener("click",function(){if(!edit)return;var n=edit.nome;itens=itens.filter(function(x){return x!==edit});edit=null;dlg.close("cancelar");salvar();cat();recarregaPrevia();mostra("“"+n+"” saiu do site")});
+  $("f-nova").addEventListener("submit",function(e){if(e.submitter&&e.submitter.value==="ok"&&!$("n-nome").value.trim()){e.preventDefault();$("n-nome").focus();mostra("Dá um nome pra peça")}});
   dlg.addEventListener("close",function(){
     if(dlg.returnValue!=="ok"||!$("n-nome").value.trim())return;
-    var v=valor($("n-preco").value);
-    var x={p:{id:"n"+Date.now(),cat:$("n-cat").value,nome:$("n-nome").value.trim(),sub:$("n-sub").value.trim(),preco:v?reais(v):"",img:fotoNova},on:true,nova:true,novo:true};
-    itens.unshift(x);
-    if(!salvarNovas()){x.p.img="";salvarNovas()}
-    catF="todas";busca="";$("busca").value="";[].forEach.call($("f-cat").children,function(y,i){y.setAttribute("aria-pressed",i===0)});
-    vai("cat");cat();recarregaPrevia();mostra("“"+x.p.nome+"” publicada no site");
+    var v=valor($("n-preco").value),novo=!edit;
+    var p=edit||{id:"n"+Date.now(),nova:true,on:true};
+    p.nome=$("n-nome").value.trim();p.sub=$("n-sub").value.trim();p.cat=$("n-cat").value;p.preco=v?reais(v):"";p.desconto=desc||0;p.destaque=$("n-dest").checked;p.fotos=fotos.slice();recalc(p);
+    /* coloca na posição escolhida dentro da seção */
+    var k=itens.indexOf(p);if(k>-1)itens.splice(k,1);
+    var mesmos=itens.filter(function(x){return x.cat===p.cat}),pos=+$("n-pos").value;
+    if(!mesmos.length)itens.push(p);
+    else if(pos===0)itens.splice(itens.indexOf(mesmos[0]),0,p);
+    else itens.splice(itens.indexOf(mesmos[pos-1])+1,0,p);
+    p._novo=true;
+    if(!salvar()&&p.fotos.length>1){p.fotos=p.fotos.slice(0,1);recalc(p);salvar()}
+    catF=p.cat;busca="";$("busca").value="";[].forEach.call($("f-cat").children,function(y){y.setAttribute("aria-pressed",y.textContent===CATS[p.cat].n)});
+    vai("cat");cat();recarregaPrevia();mostra(novo?"“"+p.nome+"” publicada no site":"Peça atualizada no site");
   });
 
   /* redesenha gráficos ao trocar de tela ou redimensionar */

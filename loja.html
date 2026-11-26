@@ -224,10 +224,13 @@ dialog .botao{margin-top:22px}
 <div id="aviso" role="status" aria-live="polite"></div>
 
 <script src="pecas.js"></script>
+<script src="loja-dados.js"></script>
 <script>
 (function(){
-  var P=(window.PECAS||[]).slice();
-  try{JSON.parse(localStorage.getItem("fiovivo-novas")||"[]").forEach(function(p){p.nova=1;if(!p.img)p.img="img/logo.webp";P.unshift(p)})}catch(e){}
+  var P=window.FV?FV.monta(window.PECAS||[]):(window.PECAS||[]);
+  /* em "Todas", os destaques vêm primeiro */
+  var Pt=P.filter(function(p){return p.destaque}).concat(P.filter(function(p){return !p.destaque}));
+  function preco(p){return p.valorFinal!=null?p.valorFinal:valor(p.preco)}
   var CATS={todas:{n:"Todas",c:""},guias:{n:"Guias",c:"var(--lilas)"},colares:{n:"Colares",c:"var(--coral)"},conjuntos:{n:"Conjuntos",c:"var(--salvia)"},pulseiras:{n:"Pulseiras",c:"var(--amarelo)"}};
   function $(id){return document.getElementById(id)}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -249,22 +252,24 @@ dialog .botao{margin-top:22px}
 
   function vitrine(){
     var g=$("grade");g.textContent="";
-    P.filter(function(p){return cat==="todas"||p.cat===cat}).forEach(function(p,ix){
-      var v=valor(p.preco),enc=!v||encomenda[p.id];
+    (cat==="todas"?Pt:P.filter(function(p){return p.cat===cat})).forEach(function(p,ix){
+      var v=preco(p),enc=!v||encomenda[p.id],esg=p.on===false;
       var a=el("article","peca");
-      var f=el("div","foto"),im=el("img");im.src=p.img;im.alt=p.nome+(p.sub?", "+p.sub.toLowerCase():"");im.loading=ix<8?"eager":"lazy";im.width=400;im.height=500;f.appendChild(im);
-      f.appendChild(el("span","etiqueta"+(enc?" enc":""),p.nova?"Novidade":enc?"Sob encomenda":"Pronta entrega"));a.appendChild(f);
+      var f=el("div","foto");
+      if(window.FV)FV.carrossel(f,p,p.nome+(p.sub?", "+p.sub.toLowerCase():""));else{var im=el("img");im.src=p.img;im.alt=p.nome;f.appendChild(im)}
+      var et=el("span","etiqueta"+(enc&&!p.nova&&!p.destaque?" enc":""),p.destaque?"Destaque":p.nova?"Novidade":enc?"Sob encomenda":"Pronta entrega");et.style.zIndex=3;f.appendChild(et);a.appendChild(f);
       var info=el("div","info");info.appendChild(el("h3",null,p.nome));if(p.sub)info.appendChild(el("p",null,p.sub));
       var r=el("div","rodape");
-      if(v){r.appendChild(el("span","preco",reais(v)));r.appendChild(el("span","parcela",v>=60?"ou 3× de "+reais(v/3):"ou "+reais(v*.95)+" no Pix"))}
+      if(v){var sp=el("span","preco");if(window.FV)FV.precoHTML(sp,p);else sp.textContent=reais(v);r.appendChild(sp);r.appendChild(el("span","parcela",v>=60?"ou 3× de "+reais(v/3):"ou "+reais(v*.95)+" no Pix"))}
       else r.appendChild(el("span","preco consulta","Valor no direct"));
-      if(enc){var l=el("a","comprar direct","Encomendar no direct");l.href="https://ig.me/m/_fiovivo_";l.target="_blank";l.rel="noopener";r.appendChild(l)}
+      if(esg){var bx=el("button","comprar direct","Esgotada");bx.type="button";bx.disabled=true;bx.style.opacity=".5";r.appendChild(bx)}
+      else if(enc){var l=el("a","comprar direct","Encomendar no direct");l.href="https://ig.me/m/_fiovivo_";l.target="_blank";l.rel="noopener";r.appendChild(l)}
       else{var b=el("button","comprar","Colocar na sacola");b.type="button";b.addEventListener("click",function(){sacola[p.id]=(sacola[p.id]||0)+1;atualiza();mostra("“"+p.nome+"” na sacola");var c=$("cont");c.classList.remove("pula");void c.offsetWidth;c.classList.add("pula")});r.appendChild(b)}
       info.appendChild(r);a.appendChild(info);g.appendChild(a);
     });
   }
 
-  function subtotal(){return Object.keys(sacola).reduce(function(a,id){var p=P.find(function(x){return x.id===id});return a+valor(p.preco)*sacola[id]},0)}
+  function subtotal(){return Object.keys(sacola).reduce(function(a,id){var p=P.find(function(x){return x.id===id});return a+preco(p)*sacola[id]},0)}
   function atualiza(){
     var n=Object.keys(sacola).reduce(function(a,k){return a+sacola[k]},0);$("cont").textContent=n;
     var ul=$("itens");ul.textContent="";
@@ -275,7 +280,7 @@ dialog .botao{margin-top:22px}
       var q=el("div","qtd"),m=el("button",null,"−"),s=el("span","num",sacola[id]),ma=el("button",null,"+");m.type=ma.type="button";m.setAttribute("aria-label","Tirar uma");ma.setAttribute("aria-label","Colocar mais uma");
       m.addEventListener("click",function(){sacola[id]--;if(sacola[id]<=0)delete sacola[id];atualiza()});ma.addEventListener("click",function(){sacola[id]++;atualiza()});
       q.appendChild(m);q.appendChild(s);q.appendChild(ma);d.appendChild(q);li.appendChild(d);
-      li.appendChild(el("span","val num",reais(valor(p.preco)*sacola[id])));ul.appendChild(li);
+      li.appendChild(el("span","val num",reais(preco(p)*sacola[id])));ul.appendChild(li);
     });
     var sub=subtotal(),pix=document.querySelector("input[name=pag]:checked").value==="pix",desc=pix?sub*.05:0;
     $("v-pecas").textContent=reais(sub);
