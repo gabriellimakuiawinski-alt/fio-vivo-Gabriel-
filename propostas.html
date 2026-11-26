@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propostas de site para a Fio vivo</title>
+<link rel="icon" href="img/logo-mini.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.abertura{padding:52px 0 36px}
+.abertura .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:40px;align-items:center}
+.abertura h1{font-size:clamp(34px,5.4vw,56px);margin-top:16px}
+.abertura p{color:var(--tinta-2);max-width:34em;margin:18px 0 0}
+.abertura .logo{width:100%;max-width:230px;justify-self:end}
+
+.planos{padding:20px 0 64px}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.plano{position:relative;display:flex;flex-direction:column;background:var(--papel);border:1px solid var(--linho);padding:26px 24px 24px}
+.plano.rec{border-color:var(--tinta);box-shadow:0 18px 36px -24px rgba(60,40,20,.5)}
+.plano .marca-rec{position:absolute;top:-12px;left:24px;background:var(--tinta);color:var(--papel);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px}
+.plano .n{font-family:var(--serif);font-size:15px;color:var(--etiqueta)}
+.plano h2{font-size:30px;margin-top:6px}
+.plano .desc{color:var(--tinta-2);font-size:16px;margin:10px 0 0;line-height:1.5}
+.plano .fio-mini{height:3px;margin:20px 0 18px;width:56px}
+.valor{display:flex;align-items:baseline;gap:6px}
+.valor b{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1}
+.valor span{color:var(--tinta-2);font-size:15px}
+.cond{font-size:14px;color:var(--tinta-2);margin:6px 0 0}
+.lista{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px;font-size:15px;line-height:1.4}
+.lista li{display:grid;grid-template-columns:18px 1fr;gap:10px}
+.lista li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--c,var(--etiqueta))}
+.lista li.base{color:var(--tinta-2)}
+.lista li.base::before{background:transparent;border:1px solid var(--etiqueta)}
+.plano .acoes{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:8px}
+.prazo{font-size:14px;color:var(--tinta-2);text-align:center;margin:0}
+
+.secao{padding:56px 0;background:var(--papel)}
+.secao.creme{background:var(--creme)}
+.secao h2{font-size:clamp(28px,4vw,38px)}
+.secao .intro{color:var(--tinta-2);margin:10px 0 0;max-width:40em}
+
+.tabela-wrap{overflow-x:auto;margin-top:24px;border:1px solid var(--linho)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;background:var(--papel)}
+th,td{padding:12px 14px;text-align:center;border-bottom:1px solid var(--linho)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--serif);font-weight:400;font-size:18px;background:var(--creme)}
+thead th.rec{background:var(--tinta);color:var(--papel)}
+td.rec{background:#f8f3ec}
+.sim{color:var(--verde-ok);font-size:18px}
+.nao{color:#c2b6a6}
+tbody tr:last-child td{border-bottom:0}
+
+.custos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.custo{border-top:2px solid var(--linho);padding-top:14px}
+.custo h3{font-size:21px}
+.custo p{color:var(--tinta-2);font-size:15px;margin:6px 0 0;line-height:1.5}
+
+.passos{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.passos li{border-top:1px solid var(--borda);padding-top:14px}
+.passos span{font-family:var(--serif);font-size:26px;color:var(--etiqueta);line-height:1}
+.passos b{display:block;font-weight:500;margin-top:8px}
+.passos p{margin:4px 0 0;color:var(--tinta-2);font-size:15px;line-height:1.5}
+
+.fim{padding:60px 0;text-align:center}
+.fim h2{font-size:clamp(28px,4vw,40px)}
+.fim p{color:var(--tinta-2);max-width:32em;margin:12px auto 0}
+.fim .acoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+
+@media (max-width:900px){
+  .grade{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  .custos{grid-template-columns:1fr}
+  .passos{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .abertura .wrap{grid-template-columns:1fr;gap:20px}
+  .abertura .logo{order:-1;justify-self:start;max-width:140px}
+  .topo nav{display:none}
+}
+@media (max-width:480px){.passos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#"><img src="img/logo-mini.webp" alt="" width="44" height="44"><span>Fio vivo</span></a>
+    <nav aria-label="Seções"><a href="#opcoes">Opções</a><a href="#comparar">Comparar</a><a href="#como">Como funciona</a></nav>
+  </div>
+</header>
+<hr class="fio">
+
+<main>
+<div class="abertura">
+  <div class="wrap">
+    <div>
+      <span class="etiqueta">Propostas pra Liz</span>
+      <h1>Três jeitos de levar a Fio vivo pra internet</h1>
+      <p>Liz, montei três opções, da mais simples à mais completa. Todas têm a cara da Fio vivo e você pode abrir cada uma e testar como se já fosse sua. Como a gente se conhece faz tempo, os valores são bem abaixo do que eu cobro normalmente.</p>
+    </div>
+    <img class="logo" src="img/logo.webp" alt="Logo da Fio vivo" width="560" height="560">
+  </div>
+</div>
+
+<section class="planos" id="opcoes">
+  <div class="wrap">
+    <div class="grade">
+      <article class="plano">
+        <span class="n">Opção 1</span>
+        <h2>Vitrine</h2>
+        <p class="desc">O site com o catálogo. A cliente escolhe as peças, monta o pedido e manda pronto no seu direct.</p>
+        <hr class="fio fio-mini">
+        <div class="valor"><b class="num">R$ 450</b></div>
+        <p class="cond">ou 2× de R$ 225</p>
+        <ul class="lista">
+          <li>Catálogo com fotos, preços e categorias</li>
+          <li>Montagem do pedido com soma dos valores</li>
+          <li>Peça personalizada com escolha de cores</li>
+          <li>Mensagem pronta pro direct</li>
+          <li>Funciona no celular e no computador</li>
+          <li>2 alterações e 2 meses de suporte</li>
+        </ul>
+        <div class="acoes"><a class="botao claro cheio" href="index.html">Ver a prévia</a><p class="prazo">Pronto em até 5 dias</p></div>
+      </article>
+
+      <article class="plano rec">
+        <span class="marca-rec">A que eu indico</span>
+        <span class="n">Opção 2</span>
+        <h2>Vitrine + painel</h2>
+        <p class="desc">Tudo da vitrine, mais um painel só seu pra ver como o site está indo e controlar o que entra e o que sai.</p>
+        <hr class="fio fio-mini">
+        <div class="valor"><b class="num">R$ 800</b></div>
+        <p class="cond">ou 2× de R$ 400</p>
+        <ul class="lista">
+          <li class="base">Tudo da opção 1</li>
+          <li style="--c:var(--rosa)">Visitas, peças mais procuradas e de onde vem o público</li>
+          <li style="--c:var(--lilas)">Controle de vendas e gastos com material e envio</li>
+          <li style="--c:var(--azul)">Lucro do mês e por tipo de peça</li>
+          <li style="--c:var(--salvia)">Você muda preço, foto e estoque sozinha</li>
+          <li style="--c:var(--amarelo)">Entra com senha, pelo celular</li>
+        </ul>
+        <div class="acoes"><a class="botao cheio" href="painel.html">Ver o painel</a><p class="prazo">Pronto em até 2 semanas</p></div>
+      </article>
+
+      <article class="plano">
+        <span class="n">Opção 3</span>
+        <h2>Loja online</h2>
+        <p class="desc">A cliente compra e paga no próprio site. As peças sob encomenda continuam pelo direct.</p>
+        <hr class="fio fio-mini">
+        <div class="valor"><b class="num">R$ 1.300</b></div>
+        <p class="cond">ou 3× de R$ 433</p>
+        <ul class="lista">
+          <li class="base">Tudo da opção 2</li>
+          <li style="--c:var(--rosa)">Sacola e pagamento por Pix ou cartão</li>
+          <li style="--c:var(--azul)">Frete calculado pelo CEP</li>
+          <li style="--c:var(--salvia)">Estoque baixa sozinho a cada venda</li>
+          <li style="--c:var(--lilas)">Aviso de pedido pago com o endereço</li>
+          <li style="--c:var(--amarelo)">Pronta entrega no site, encomenda no direct</li>
+        </ul>
+        <div class="acoes"><a class="botao claro cheio" href="loja.html">Ver a loja</a><p class="prazo">Pronto em até 4 semanas</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="comparar">
+  <div class="wrap">
+    <h2>Lado a lado</h2>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th scope="col">O que tem</th><th scope="col">Vitrine</th><th scope="col" class="rec">Vitrine + painel</th><th scope="col">Loja</th></tr></thead>
+        <tbody>
+          <tr><td>Catálogo com a cara da Fio vivo</td><td><span class="sim" aria-label="sim">●</span></td><td class="rec"><span class="sim" aria-label="sim">●</span></td><td><span class="sim" aria-label="sim">●</span></td></tr>
+          <tr><td>Pedido pronto pro direct</td><td><span class="sim" aria-label="sim">●</span></td><td class="rec"><span class="sim" aria-label="sim">●</span></td><td><span class="sim" aria-label="sim">●</span></td></tr>
+          <tr><td>Ver visitas e peças mais procuradas</td><td><span class="nao" aria-label="não">–</span></td><td class="rec"><span class="sim" aria-label="sim">●</span></td><td><span class="sim" aria-label="sim">●</span></td></tr>
+          <tr><td>Controle de vendas e gastos</td><td><span class="nao" aria-label="não">–</span></td><td class="rec"><span class="sim" aria-label="sim">●</span></td><td><span class="sim" aria-label="sim">●</span></td></tr>
+          <tr><td>Mudar preço e estoque sozinha</td><td><span class="nao" aria-label="não">–</span></td><td class="rec"><span class="sim" aria-label="sim">●</span></td><td><span class="sim" aria-label="sim">●</span></td></tr>
+          <tr><td>Pagamento no site (Pix e cartão)</td><td><span class="nao" aria-label="não">–</span></td><td class="rec"><span class="nao" aria-label="não">–</span></td><td><span class="sim" aria-label="sim">●</span></td></tr>
+          <tr><td>Frete pelo CEP</td><td><span class="nao" aria-label="não">–</span></td><td class="rec"><span class="nao" aria-label="não">–</span></td><td><span class="sim" aria-label="sim">●</span></td></tr>
+          <tr><td><b>Valor</b></td><td class="num"><b>R$ 450</b></td><td class="rec num"><b>R$ 800</b></td><td class="num"><b>R$ 1.300</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="secao creme">
+  <div class="wrap">
+    <h2>O que fica por fora</h2>
+    <p class="intro">Pra você não ter surpresa depois. A hospedagem eu deixo num plano gratuito, então não tem mensalidade obrigatória.</p>
+    <div class="custos">
+      <div class="custo"><h3>Endereço próprio</h3><p>Opcional. Um endereço como fiovivo.com.br custa cerca de R$ 40 por ano, pago direto no Registro.br. Sem ele, o site funciona num endereço gratuito.</p></div>
+      <div class="custo"><h3>Taxa do pagamento</h3><p>Só na loja. Quem processa o Pix e o cartão cobra uma porcentagem por venda. A gente compara as opções juntos antes de escolher.</p></div>
+      <div class="custo"><h3>Cuidado mensal</h3><p>Opcional, R$ 30 por mês: eu faço as mudanças que você pedir, coloco peças novas e fico de olho no site. Depois dos 2 meses de suporte, você decide se quer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="como">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <ol class="passos">
+      <li><span>1</span><b>Você escolhe</b><p>Testa as prévias e me fala qual opção faz mais sentido agora.</p></li>
+      <li><span>2</span><b>Metade pra começar</b><p>Paga a primeira parte e eu começo, com suas fotos e preços atualizados.</p></li>
+      <li><span>3</span><b>Você aprova</b><p>Te mostro o site pronto e ajusto o que precisar.</p></li>
+      <li><span>4</span><b>No ar</b><p>Paga o restante, o site vai pro ar e eu te ensino a usar.</p></li>
+    </ol>
+    <p class="intro" style="margin-top:24px">Dá pra começar pela vitrine e subir pro painel ou pra loja depois. O que você já pagou conta como desconto na troca.</p>
+  </div>
+</section>
+
+<section class="fim">
+  <div class="wrap">
+    <h2>Qual combina mais com a Fio vivo?</h2>
+    <p>Me chama no WhatsApp com a opção que você gostou ou com qualquer dúvida.</p>
+    <div class="acoes">
+      <a class="botao" href="https://wa.me/5511945639960?text=Oi%20Gabriel!%20Vi%20as%20propostas%20do%20site%20da%20Fio%20vivo" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="botao claro" href="index.html">Ver o site de novo</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Propostas para a Fio vivo · novembro de 2026</p>
+    <p>Feito por <a href="https://gabriellimakuiawinski-alt.github.io/Portif-lio/" target="_blank" rel="noopener">Gabriel Kuiawinski</a></p>
+  </div>
+</footer>
+</body>
+</html>

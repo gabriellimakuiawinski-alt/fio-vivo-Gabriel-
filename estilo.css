@@ -1,0 +1,78 @@
+/* Base compartilhada das propostas: mesma identidade do site da Fio vivo (index.html). */
+:root{
+  --creme:#f6f1e9;
+  --papel:#fdfbf7;
+  --linho:#ebe3d6;
+  --borda:#cfc3b2;
+  --tinta:#2b2621;
+  --tinta-2:#6d645a;
+  --etiqueta:#a9876a;
+  --amarelo:#efd08a;
+  --coral:#eba196;
+  --rosa:#efbccb;
+  --lilas:#bba6dc;
+  --azul:#9db2e4;
+  --ceu:#acd5e8;
+  --salvia:#adc9a0;
+  --verde-ok:#5d7d4f;
+  --vermelho:#b3261e;
+  --serif:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;
+  --sans:"Jost","Avenir Next","Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-wrap:break-word}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+.num{font-variant-numeric:tabular-nums}
+
+.fio{height:3px;border:0;margin:0;background:linear-gradient(90deg,var(--amarelo) 0 14.28%,var(--coral) 0 28.56%,var(--rosa) 0 42.84%,var(--lilas) 0 57.12%,var(--azul) 0 71.4%,var(--ceu) 0 85.68%,var(--salvia) 0)}
+.etiqueta{display:inline-block;background:var(--etiqueta);color:#fff;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;line-height:1.4}
+.rotulo{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2)}
+
+/* faixa que liga as propostas entre si */
+.faixa{background:var(--tinta);color:var(--papel);font-size:14px}
+.faixa .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;min-height:40px;padding-top:6px;padding-bottom:6px}
+.faixa a{color:var(--papel);text-underline-offset:3px}
+.faixa b{font-weight:500}
+
+.topo{background:var(--papel)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{width:44px;height:44px;border-radius:50%}
+.marca span{font-family:var(--serif);font-size:20px}
+.topo nav{display:flex;gap:20px;font-size:15px}
+.topo nav a{text-decoration:none;color:var(--tinta-2)}
+.topo nav a:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
+
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:1px solid var(--tinta);background:var(--tinta);color:var(--papel);font:500 15px/1 var(--sans);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.botao:hover{background:#4a423b;border-color:#4a423b}
+.botao.claro{background:transparent;color:var(--tinta)}
+.botao.claro:hover{background:var(--linho)}
+.botao.cheio{width:100%}
+.botao:disabled{opacity:.45;cursor:not-allowed}
+
+.campo{display:flex;flex-direction:column;gap:6px}
+.entrada{width:100%;min-height:44px;font:400 16px/1.4 var(--sans);background:var(--papel);border:1px solid var(--borda);padding:9px 12px;border-radius:0}
+.entrada:focus{outline:2px solid var(--tinta);outline-offset:1px}
+
+.selo{position:fixed;bottom:12px;right:12px;z-index:51;pointer-events:none;background:var(--vermelho);color:#fff;font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px}
+#aviso{z-index:60;position:fixed;left:50%;bottom:56px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--tinta);color:var(--papel);font-size:15px;padding:12px 18px;visibility:hidden}
+#aviso.ver{visibility:visible;animation:sobe .35s ease-out}
+
+footer{padding:36px 0 56px;font-size:15px;color:var(--tinta-2)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}
+footer p{margin:0}
+footer a{color:var(--tinta)}
+
+@keyframes sobe{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes surge{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes linha{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){hr.fio{transform-origin:left;animation:linha 1.2s cubic-bezier(.6,.1,.2,1) both}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:760px){body{font-size:16px}.topo nav{gap:14px;font-size:14px}}

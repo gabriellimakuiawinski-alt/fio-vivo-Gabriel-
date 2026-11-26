@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da Fio vivo · Proposta 2</title>
+<link rel="icon" href="img/logo-mini.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+body{background:var(--creme)}
+.cab{padding:32px 0 8px}
+.cab .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.cab h1{font-size:clamp(30px,4.6vw,44px);margin-top:12px}
+.cab p{margin:6px 0 0;color:var(--tinta-2)}
+.exemplo{margin-top:20px;background:var(--papel);border:1px dashed var(--etiqueta);padding:12px 16px;font-size:15px;color:var(--tinta-2)}
+.exemplo b{color:var(--tinta);font-weight:500}
+
+/* abas */
+.abas{display:flex;gap:0;margin-top:28px;border-bottom:1px solid var(--borda);overflow-x:auto;scrollbar-width:none}
+.abas button{flex:none;border:0;background:transparent;padding:12px 18px;font-size:16px;color:var(--tinta-2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.abas button[aria-selected=true]{color:var(--tinta);border-bottom-color:var(--tinta);font-weight:500}
+.aba{padding:28px 0 56px}
+.aba[hidden]{display:none}
+
+/* números */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--papel);border:1px solid var(--linho);padding:16px 18px}
+.card .v{font-family:var(--serif);font-size:32px;line-height:1.1;margin-top:8px}
+.card .d{font-size:14px;color:var(--tinta-2);margin-top:4px}
+.card .d.sobe{color:var(--verde-ok)}
+.card.destaque{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.card.destaque .rotulo,.card.destaque .d{color:#d9cfc2}
+
+.duas{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.bloco{background:var(--papel);border:1px solid var(--linho);padding:18px 18px 20px}
+.bloco h2{font-size:23px}
+.bloco .sub{font-size:14px;color:var(--tinta-2);margin:4px 0 0}
+#grafico{width:100%;height:220px;display:block;margin-top:14px}
+#grafico text{font:400 11px var(--sans);fill:var(--tinta-2)}
+
+.ranking{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.ranking li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.ranking img{width:44px;height:55px;object-fit:cover;background:var(--linho)}
+.ranking .nome{display:flex;justify-content:space-between;gap:8px;font-size:15px;line-height:1.3}
+.ranking .nome span:last-child{color:var(--tinta-2);white-space:nowrap}
+.barra{height:6px;background:var(--linho);margin-top:6px}
+.barra i{display:block;height:100%}
+
+.origens{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.origens li{font-size:15px}
+.origens .linha{display:flex;justify-content:space-between}
+.funil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:14px;border:1px solid var(--linho)}
+.funil div{padding:12px 14px}
+.funil div+div{border-left:1px solid var(--linho)}
+.funil b{display:block;font-family:var(--serif);font-weight:400;font-size:26px}
+.funil span{font-size:13px;color:var(--tinta-2);line-height:1.3;display:block}
+
+/* vendas e gastos */
+.resumo-fin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fin-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin-top:12px;align-items:start}
+form.lanca{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.tipo{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--borda)}
+.tipo label{cursor:pointer}
+.tipo input{position:absolute;opacity:0;pointer-events:none}
+.tipo span{display:flex;align-items:center;justify-content:center;min-height:42px;font-size:15px;background:var(--papel)}
+.tipo input:checked+span{background:var(--tinta);color:var(--papel)}
+.tipo input:focus-visible+span{outline:2px solid var(--tinta);outline-offset:-4px}
+.lado2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.extrato{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--linho)}
+.extrato li{display:grid;grid-template-columns:minmax(0,1fr) auto 32px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linho);font-size:15px;line-height:1.35}
+.extrato li.novo{animation:surge .35s ease-out}
+.extrato small{display:block;color:var(--tinta-2);font-size:13px}
+.extrato .val{font-weight:500;white-space:nowrap}
+.extrato .val.mais{color:var(--verde-ok)}
+.extrato .val.menos{color:var(--vermelho)}
+.extrato button{width:30px;height:30px;border:1px solid transparent;background:transparent;color:var(--tinta-2);font-size:20px;line-height:1;cursor:pointer}
+.extrato button:hover{border-color:var(--tinta);color:var(--tinta)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.filtros button{min-height:34px;padding:0 12px;border:1px solid var(--borda);background:var(--papel);font-size:14px;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.porcat{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;font-size:15px}
+.porcat .linha{display:flex;justify-content:space-between;gap:8px}
+
+/* catálogo */
+.cat-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.cat-topo p{margin:0;color:var(--tinta-2);font-size:15px;max-width:36em}
+.itens{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) 130px 150px;gap:14px;align-items:center;background:var(--papel);border:1px solid var(--linho);padding:8px 14px 8px 8px}
+.item.novo{animation:surge .35s ease-out}
+.item img,.item .semfoto{width:56px;height:70px;object-fit:cover;background:var(--linho)}
+.item .semfoto{display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tinta-2);text-align:center;line-height:1.2}
+.item h3{font-size:17px;line-height:1.25}
+.item small{color:var(--tinta-2);font-size:13px}
+.item.esgotado h3,.item.esgotado img{opacity:.5}
+.preco-ed{display:flex;align-items:center;border:1px solid var(--borda);background:#fff}
+.preco-ed span{padding:0 0 0 10px;font-size:14px;color:var(--tinta-2)}
+.preco-ed input{width:100%;border:0;background:transparent;min-height:38px;padding:0 10px 0 6px;font-size:15px;font-variant-numeric:tabular-nums}
+.preco-ed input:focus{outline:none}
+.preco-ed:focus-within{outline:2px solid var(--tinta);outline-offset:1px}
+.chave{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;user-select:none}
+.chave input{position:absolute;opacity:0;pointer-events:none}
+.chave i{width:40px;height:22px;border-radius:11px;background:#cbbfae;position:relative;flex:none;transition:background .2s}
+.chave i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.chave input:checked+i{background:var(--verde-ok)}
+.chave input:checked+i::after{transform:translateX(18px)}
+.chave input:focus-visible+i{outline:2px solid var(--tinta);outline-offset:2px}
+dialog{border:1px solid var(--linho);background:var(--papel);padding:24px;width:min(440px,calc(100% - 32px))}
+dialog::backdrop{background:rgba(43,38,33,.45)}
+dialog form{display:flex;flex-direction:column;gap:14px}
+dialog h2{font-size:26px}
+dialog .acoes{display:flex;gap:10px;justify-content:flex-end}
+
+@media (max-width:900px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duas,.fin-grade{grid-template-columns:1fr}
+  .item{grid-template-columns:56px minmax(0,1fr) 120px;grid-template-rows:auto auto}
+  .item .chave{grid-column:2 / 4}
+}
+@media (max-width:560px){
+  .resumo-fin{grid-template-columns:1fr}
+  .card .v{font-size:27px}
+  .item{grid-template-columns:56px minmax(0,1fr)}
+  .item .preco-ed,.item .chave{grid-column:2}
+}
+</style>
+</head>
+<body>
+
+<div class="faixa"><div class="wrap"><span><b>Proposta 2 de 3</b> · Site + painel da Liz</span><a href="propostas.html">Ver as 3 propostas</a></div></div>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="index.html"><img src="img/logo-mini.webp" alt="" width="44" height="44"><span>Fio vivo</span></a>
+    <nav aria-label="Atalhos"><a href="index.html">Ver o site</a><a href="propostas.html">Propostas</a></nav>
+  </div>
+</header>
+<hr class="fio">
+
+<main>
+<div class="cab">
+  <div class="wrap" style="display:block">
+    <span class="etiqueta">Só a Liz vê</span>
+    <h1>Bom dia, Liz</h1>
+    <p>Como o site e as vendas foram em novembro.</p>
+    <div class="exemplo"><b>Demonstração com números de exemplo.</b> Na versão final, as visitas e os cliques vêm do site de verdade, e as vendas e gastos são os que você lançar aqui. Entra com senha, pelo celular ou pelo computador.</div>
+
+    <div class="abas" role="tablist" aria-label="Partes do painel">
+      <button role="tab" id="t-resumo" aria-controls="a-resumo" aria-selected="true">Resumo</button>
+      <button role="tab" id="t-fin" aria-controls="a-fin" aria-selected="false" tabindex="-1">Vendas e gastos</button>
+      <button role="tab" id="t-cat" aria-controls="a-cat" aria-selected="false" tabindex="-1">Catálogo</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- RESUMO -->
+  <section class="aba" id="a-resumo" role="tabpanel" aria-labelledby="t-resumo">
+    <div class="cards">
+      <div class="card"><span class="rotulo">Visitas no site</span><div class="v num" id="c-visitas">0</div><div class="d sobe">+38% que outubro</div></div>
+      <div class="card"><span class="rotulo">Pedidos montados</span><div class="v num" id="c-pedidos">0</div><div class="d">mensagens copiadas pro direct</div></div>
+      <div class="card"><span class="rotulo">Vendido no mês</span><div class="v num" id="c-vendido">R$ 0</div><div class="d" id="c-vendas-n">0 vendas</div></div>
+      <div class="card destaque"><span class="rotulo">Sobrou pra você</span><div class="v num" id="c-lucro">R$ 0</div><div class="d">vendas menos gastos</div></div>
+    </div>
+
+    <div class="duas">
+      <div class="bloco">
+        <h2>Visitas por dia</h2>
+        <p class="sub">Os picos batem com os dias de post no Instagram.</p>
+        <svg id="grafico" viewBox="0 0 640 220" preserveAspectRatio="none" role="img" aria-label="Gráfico de visitas por dia em novembro"></svg>
+      </div>
+      <div class="bloco">
+        <h2>De onde vêm as visitas</h2>
+        <ul class="origens" id="origens"></ul>
+        <div class="funil" aria-label="Do site ao direct">
+          <div><b class="num" id="f1">0</b><span>entraram no site</span></div>
+          <div><b class="num" id="f2">0</b><span>adicionaram peças</span></div>
+          <div><b class="num" id="f3">0</b><span>mandaram o pedido</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="duas">
+      <div class="bloco">
+        <h2>Peças mais procuradas</h2>
+        <p class="sub">Quantas vezes cada peça foi adicionada a um pedido. Bom pra saber o que fazer mais.</p>
+        <ol class="ranking" id="ranking"></ol>
+      </div>
+      <div class="bloco">
+        <h2>O que mais vende</h2>
+        <p class="sub">Vendas de novembro por tipo de peça.</p>
+        <ul class="porcat" id="porcat"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENDAS E GASTOS -->
+  <section class="aba" id="a-fin" role="tabpanel" aria-labelledby="t-fin" hidden>
+    <div class="resumo-fin">
+      <div class="card"><span class="rotulo">Entrou</span><div class="v num" id="r-entrou">R$ 0</div></div>
+      <div class="card"><span class="rotulo">Saiu</span><div class="v num" id="r-saiu">R$ 0</div></div>
+      <div class="card destaque"><span class="rotulo">Sobrou</span><div class="v num" id="r-sobrou">R$ 0</div></div>
+    </div>
+    <div class="fin-grade">
+      <div class="bloco">
+        <h2>Lançar</h2>
+        <p class="sub">Vendeu no direct ou comprou material? Anota aqui em segundos.</p>
+        <form class="lanca" id="lanca">
+          <div class="tipo" role="radiogroup" aria-label="Tipo">
+            <label><input type="radio" name="tipo" value="venda" checked><span>Venda</span></label>
+            <label><input type="radio" name="tipo" value="gasto"><span>Gasto</span></label>
+          </div>
+          <div class="campo"><label class="rotulo" for="l-desc">O quê</label><input class="entrada" id="l-desc" placeholder="Ex.: Guia com búzios" required></div>
+          <div class="lado2">
+            <div class="campo"><label class="rotulo" for="l-valor">Valor (R$)</label><input class="entrada num" id="l-valor" inputmode="decimal" placeholder="0,00" required></div>
+            <div class="campo"><label class="rotulo" for="l-cat">Tipo de peça</label>
+              <select class="entrada" id="l-cat"></select></div>
+          </div>
+          <button class="botao cheio" type="submit">Lançar</button>
+        </form>
+      </div>
+      <div class="bloco">
+        <h2>Novembro</h2>
+        <div class="filtros" id="filtros">
+          <button type="button" data-f="todos" aria-pressed="true">Tudo</button>
+          <button type="button" data-f="venda" aria-pressed="false">Só vendas</button>
+          <button type="button" data-f="gasto" aria-pressed="false">Só gastos</button>
+        </div>
+        <ul class="extrato" id="extrato"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section class="aba" id="a-cat" role="tabpanel" aria-labelledby="t-cat" hidden>
+    <div class="cat-topo">
+      <p>Mudou o preço ou acabou uma peça? Muda aqui e o site atualiza sozinho, sem precisar me chamar.</p>
+      <button class="botao" type="button" id="nova">+ Nova peça</button>
+    </div>
+    <ul class="itens" id="itens"></ul>
+  </section>
+</div>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="f-nova">
+    <h2>Nova peça</h2>
+    <div class="campo"><label class="rotulo" for="n-nome">Nome</label><input class="entrada" id="n-nome" required placeholder="Ex.: Colar inox de quartzo rosa"></div>
+    <div class="lado2">
+      <div class="campo"><label class="rotulo" for="n-cat">Tipo</label><select class="entrada" id="n-cat"></select></div>
+      <div class="campo"><label class="rotulo" for="n-preco">Preço (R$)</label><input class="entrada num" id="n-preco" inputmode="decimal" placeholder="0,00"></div>
+    </div>
+    <p class="sub" style="margin:0;font-size:14px;color:var(--tinta-2)">Na versão final você escolhe a foto direto da galeria do celular.</p>
+    <div class="acoes"><button class="botao claro" value="cancelar" formnovalidate>Cancelar</button><button class="botao" value="ok">Adicionar</button></div>
+  </form>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <p>Fio vivo · painel de demonstração</p>
+    <p>Feito por <a href="https://gabriellimakuiawinski-alt.github.io/Portif-lio/" target="_blank" rel="noopener">Gabriel Kuiawinski</a></p>
+  </div>
+</footer>
+<div class="selo">Prévia</div>
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script src="pecas.js"></script>
+<script>
+(function(){
+  var P=window.PECAS||[];
+  var CATS={guias:{n:"Guias",c:"var(--lilas)",h:"#bba6dc"},colares:{n:"Colares",c:"var(--coral)",h:"#eba196"},conjuntos:{n:"Conjuntos",c:"var(--salvia)",h:"#adc9a0"},pulseiras:{n:"Pulseiras",c:"var(--amarelo)",h:"#efd08a"},material:{n:"Material",c:"var(--etiqueta)",h:"#a9876a"},envio:{n:"Envio",c:"var(--azul)",h:"#9db2e4"}};
+  function $(id){return document.getElementById(id)}
+  function reais(v){return "R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+  function reaisCurto(v){return "R$ "+Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+  function valor(t){var v=parseFloat(String(t||"").replace(/[^0-9,\.]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."));return isNaN(v)?null:v}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  var aviso=$("aviso"),tA;
+  function mostra(t){aviso.textContent=t;aviso.className="ver";clearTimeout(tA);tA=setTimeout(function(){aviso.className=""},3000)}
+
+  /* gerador fixo de números de exemplo, pra prévia sair igual sempre */
+  var semente=7;function rnd(){semente=(semente*16807)%2147483647;return (semente-1)/2147483646}
+
+  /* abas */
+  var abas=[].slice.call(document.querySelectorAll("[role=tab]"));
+  function abre(b){abas.forEach(function(x){var s=x===b;x.setAttribute("aria-selected",s);x.tabIndex=s?0:-1;$(x.getAttribute("aria-controls")).hidden=!s})}
+  abas.forEach(function(b,i){
+    b.addEventListener("click",function(){abre(b)});
+    b.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){var n=abas[(i+d+abas.length)%abas.length];abre(n);n.focus()}});
+  });
+
+  /* ---------- visitas ---------- */
+  var postDias=[3,7,11,14,18,21,25];
+  var visitas=[];for(var d=1;d<=26;d++){var base=22+rnd()*18;if(postDias.indexOf(d)>-1)base+=38+rnd()*30;else if(postDias.indexOf(d-1)>-1)base+=16;visitas.push(Math.round(base))}
+  var totalVis=visitas.reduce(function(a,b){return a+b},0);
+  var NS="http://www.w3.org/2000/svg",g=$("grafico");
+  function s(tag,at){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);return e}
+  (function(){
+    var W=640,H=220,pl=30,pr=8,pt=10,pb=24,max=Math.ceil(Math.max.apply(null,visitas)/20)*20,n=30;
+    function X(i){return pl+(W-pl-pr)*i/(n-1)}function Y(v){return pt+(H-pt-pb)*(1-v/max)}
+    for(var k=0;k<=max;k+=max/4){g.appendChild(s("line",{x1:pl,x2:W-pr,y1:Y(k),y2:Y(k),stroke:"#ebe3d6"}));var t=s("text",{x:pl-6,y:Y(k)+4,"text-anchor":"end"});t.textContent=k;g.appendChild(t)}
+    [1,8,15,22,29].forEach(function(dd){var t=s("text",{x:X(dd-1),y:H-6,"text-anchor":"middle"});t.textContent=dd+"/11";g.appendChild(t)});
+    var pts=visitas.map(function(v,i){return X(i).toFixed(1)+","+Y(v).toFixed(1)});
+    var area=s("path",{d:"M"+X(0)+","+Y(0)+" L"+pts.join(" L")+" L"+X(visitas.length-1)+","+Y(0)+"Z",fill:"#efbccb",opacity:".35"});
+    g.appendChild(area);
+    g.appendChild(s("polyline",{points:pts.join(" "),fill:"none",stroke:"#2b2621","stroke-width":"1.6","stroke-linejoin":"round"}));
+    postDias.forEach(function(dd){var v=visitas[dd-1];g.appendChild(s("circle",{cx:X(dd-1),cy:Y(v),r:3.5,fill:"#a9876a"}))});
+  })();
+  $("c-visitas").textContent=totalVis.toLocaleString("pt-BR");
+
+  var origens=[["Instagram",.63,"var(--rosa)"],["WhatsApp",.2,"var(--salvia)"],["Google",.11,"var(--azul)"],["Link direto",.06,"var(--amarelo)"]];
+  origens.forEach(function(o){var li=el("li"),l=el("div","linha");l.appendChild(el("span",null,o[0]));l.appendChild(el("span","num",Math.round(o[1]*100)+"%"));li.appendChild(l);var b=el("div","barra"),i=el("i");i.style.width=(o[1]*100)+"%";i.style.background=o[2];b.appendChild(i);li.appendChild(b);$("origens").appendChild(li)});
+
+  var interesse=P.map(function(p){var v=valor(p.preco)||60;return {p:p,n:Math.round(4+rnd()*22+(p.cat==="guias"?9:0)+(v<60?6:0))}}).sort(function(a,b){return b.n-a.n});
+  var adicionaram=Math.round(totalVis*.19),mandaram=Math.round(totalVis*.07);
+  $("f1").textContent=totalVis.toLocaleString("pt-BR");$("f2").textContent=adicionaram;$("f3").textContent=mandaram;$("c-pedidos").textContent=mandaram;
+  var top=interesse.slice(0,5),maxI=top[0].n;
+  top.forEach(function(x){var li=el("li"),im=el("img");im.src=x.p.img;im.alt="";im.loading="lazy";li.appendChild(im);var d=el("div"),nm=el("div","nome");nm.appendChild(el("span",null,x.p.nome+(x.p.sub?", "+x.p.sub.toLowerCase():"")));nm.appendChild(el("span","num",x.n+"×"));d.appendChild(nm);var b=el("div","barra"),i=el("i");i.style.width=(x.n/maxI*100)+"%";i.style.background=CATS[x.p.cat].c;b.appendChild(i);d.appendChild(b);li.appendChild(d);$("ranking").appendChild(li)});
+
+  /* ---------- vendas e gastos ---------- */
+  var lanc=[
+    ["venda","Brajá de búzios com zircônias",370,"guias","24/11"],
+    ["gasto","Búzios (lote com 200)",118,"material","22/11"],
+    ["venda","Guia com búzios",200,"guias","21/11"],
+    ["venda","Colar inox, conchas e miçanguinhas",55,"colares","19/11"],
+    ["gasto","Envios pelos Correios (4 pacotes)",86.4,"envio","18/11"],
+    ["venda","Conjunto banhado a ouro",130,"conjuntos","16/11"],
+    ["venda","Guia pombogira, ágatas e cristais",150,"guias","14/11"],
+    ["gasto","Fechos e correntes inox",64.9,"material","12/11"],
+    ["venda","Pulseira magnética, citrino",45,"pulseiras","10/11"],
+    ["venda","2 guias com contas de porcelana",80,"guias","08/11"],
+    ["gasto","Contas de porcelana e zircônias",92,"material","06/11"],
+    ["venda","Colar banhado a ouro, granada",75,"colares","05/11"],
+    ["venda","Colar inox, cristal de vidro",30,"colares","03/11"],
+    ["gasto","Saquinhos de organza e etiquetas",38,"material","02/11"]
+  ].map(function(a,i){return {id:"l"+i,tipo:a[0],desc:a[1],v:a[2],cat:a[3],data:a[4]}});
+  var filtro="todos";
+  ["guias","colares","conjuntos","pulseiras","material","envio"].forEach(function(k){var o=el("option",null,CATS[k].n);o.value=k;$("l-cat").appendChild(o)});
+  function soma(t){return lanc.filter(function(l){return l.tipo===t}).reduce(function(a,l){return a+l.v},0)}
+  function conta(){
+    var e=soma("venda"),s2=soma("gasto"),nv=lanc.filter(function(l){return l.tipo==="venda"}).length;
+    $("r-entrou").textContent=reais(e);$("r-saiu").textContent=reais(s2);$("r-sobrou").textContent=reais(e-s2);
+    $("c-vendido").textContent=reaisCurto(e);$("c-lucro").textContent=reaisCurto(e-s2);$("c-vendas-n").textContent=nv+(nv===1?" venda":" vendas");
+    var pc=$("porcat");pc.textContent="";
+    var tot={};lanc.forEach(function(l){if(l.tipo==="venda")tot[l.cat]=(tot[l.cat]||0)+l.v});
+    var lista=Object.keys(tot).sort(function(a,b){return tot[b]-tot[a]}),mx=tot[lista[0]]||1;
+    lista.forEach(function(k){var li=el("li"),l=el("div","linha");l.appendChild(el("span",null,CATS[k].n));l.appendChild(el("span","num",reais(tot[k])));li.appendChild(l);var b=el("div","barra"),i=el("i");i.style.width=(tot[k]/mx*100)+"%";i.style.background=CATS[k].c;b.appendChild(i);li.appendChild(b);pc.appendChild(li)});
+    var ex=$("extrato");ex.textContent="";
+    lanc.filter(function(l){return filtro==="todos"||l.tipo===filtro}).forEach(function(l){
+      var li=el("li");if(l.novo){li.className="novo";l.novo=false}
+      var d=el("div");d.appendChild(document.createTextNode(l.desc));d.appendChild(el("small",null,l.data+" · "+CATS[l.cat].n));li.appendChild(d);
+      li.appendChild(el("span","val num "+(l.tipo==="venda"?"mais":"menos"),(l.tipo==="venda"?"+ ":"− ")+reais(l.v)));
+      var b=el("button",null,"×");b.type="button";b.setAttribute("aria-label","Apagar "+l.desc);b.addEventListener("click",function(){lanc=lanc.filter(function(x){return x!==l});conta();mostra("Lançamento apagado")});li.appendChild(b);
+      ex.appendChild(li);
+    });
+  }
+  [].forEach.call(document.querySelectorAll("#filtros button"),function(b){b.addEventListener("click",function(){filtro=b.getAttribute("data-f");[].forEach.call(document.querySelectorAll("#filtros button"),function(x){x.setAttribute("aria-pressed",x===b)});conta()})});
+  document.querySelectorAll("#lanca input[name=tipo]").forEach(function(r){r.addEventListener("change",function(){$("l-cat").value=r.value==="gasto"?"material":"guias";$("l-desc").placeholder=r.value==="gasto"?"Ex.: Contas de cristal":"Ex.: Guia com búzios"})});
+  $("lanca").addEventListener("submit",function(e){
+    e.preventDefault();var v=valor($("l-valor").value);
+    if(!v||v<=0){$("l-valor").focus();mostra("Coloca um valor maior que zero");return}
+    var hoje=new Date(),dt=("0"+hoje.getDate()).slice(-2)+"/"+("0"+(hoje.getMonth()+1)).slice(-2);
+    var tipo=document.querySelector("#lanca input[name=tipo]:checked").value;
+    lanc.unshift({id:"n"+Date.now(),tipo:tipo,desc:$("l-desc").value.trim(),v:v,cat:$("l-cat").value,data:dt,novo:true});
+    $("l-desc").value="";$("l-valor").value="";conta();mostra(tipo==="venda"?"Venda lançada":"Gasto lançado");
+  });
+  conta();
+
+  /* ---------- catálogo ---------- */
+  var esgot={p27:1,p8:1};
+  function itemCat(p,novo){
+    var li=el("li","item"+(novo?" novo":"")+(esgot[p.id]?" esgotado":""));
+    if(p.img){var im=el("img");im.src=p.img;im.alt="";im.loading="lazy";li.appendChild(im)}else li.appendChild(el("div","semfoto","sem foto"));
+    var d=el("div");d.appendChild(el("h3",null,p.nome));d.appendChild(el("small",null,CATS[p.cat].n+(p.sub?" · "+p.sub:"")));li.appendChild(d);
+    var pe=el("label","preco-ed");pe.appendChild(el("span",null,"R$"));var inp=el("input");inp.inputMode="decimal";inp.setAttribute("aria-label","Preço de "+p.nome);var v=valor(p.preco);inp.value=v?v.toFixed(2).replace(".",","):"";inp.placeholder="no direct";
+    inp.addEventListener("change",function(){var n=valor(inp.value);if(n){inp.value=n.toFixed(2).replace(".",",");mostra("Preço atualizado no site")}else{inp.value="";mostra("Vai aparecer “valor no direct”")}});
+    pe.appendChild(inp);li.appendChild(pe);
+    var ch=el("label","chave"),cb=el("input");cb.type="checkbox";cb.checked=!esgot[p.id];ch.appendChild(cb);ch.appendChild(el("i"));var tx=el("span",null,cb.checked?"Disponível":"Esgotada");ch.appendChild(tx);
+    cb.addEventListener("change",function(){tx.textContent=cb.checked?"Disponível":"Esgotada";li.classList.toggle("esgotado",!cb.checked);mostra(cb.checked?"Peça de volta no site":"Peça marcada como esgotada")});
+    li.appendChild(ch);return li;
+  }
+  P.forEach(function(p){$("itens").appendChild(itemCat(p))});
+  ["guias","colares","conjuntos","pulseiras"].forEach(function(k){var o=el("option",null,CATS[k].n);o.value=k;$("n-cat").appendChild(o)});
+  var dlg=$("dlg");
+  $("nova").addEventListener("click",function(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
+  dlg.addEventListener("close",function(){
+    if(dlg.returnValue==="ok"&&$("n-nome").value.trim()){
+      var v=valor($("n-preco").value);
+      var p={id:"x"+Date.now(),cat:$("n-cat").value,nome:$("n-nome").value.trim(),sub:"",preco:v?reais(v):"",img:""};
+      var li=itemCat(p,true);$("itens").insertBefore(li,$("itens").firstChild);li.scrollIntoView({block:"nearest"});mostra("Peça adicionada ao site");
+    }
+    $("f-nova").reset();
+  });
+})();
+</script>
+</body>
+</html>

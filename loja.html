@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fio vivo · Loja · Proposta 3</title>
+<link rel="icon" href="img/logo-mini.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.sacola-bt{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border:1px solid var(--tinta);background:transparent;cursor:pointer;font-size:15px}
+.sacola-bt:hover{background:var(--linho)}
+.sacola-bt svg{width:18px;height:18px}
+.sacola-bt b{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:11px;background:var(--tinta);color:var(--papel);font-size:12px;font-weight:500;padding:0 6px}
+.sacola-bt b.pula{animation:pula .4s ease-out}
+@keyframes pula{40%{transform:scale(1.3)}}
+
+.abertura{padding:44px 0 36px}
+.abertura .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
+.abertura h1{font-size:clamp(32px,5vw,52px);margin-top:16px}
+.abertura p{color:var(--tinta-2);max-width:34em;margin:16px 0 0}
+.abertura .logo{width:100%;max-width:260px;justify-self:end}
+.garantias{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:15px}
+.garantias li{display:flex;align-items:center;gap:8px}
+.garantias svg{width:18px;height:18px;flex:none;color:var(--etiqueta)}
+
+.barra-loja{position:sticky;top:0;z-index:20;background:var(--creme);border-bottom:1px solid var(--linho)}
+.barra-loja .wrap{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;min-height:58px}
+.barra-loja button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid var(--linho);background:var(--papel);cursor:pointer;font-size:15px}
+.barra-loja button[aria-pressed=true]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.barra-loja i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+.vitrine{padding:28px 0 64px}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.peca{display:flex;flex-direction:column;background:var(--papel);border:1px solid var(--linho);transition:border-color .3s,box-shadow .3s}
+.peca:hover{border-color:#d9cdbb;box-shadow:0 10px 24px -16px rgba(60,40,20,.35)}
+.peca .foto{position:relative;aspect-ratio:4/5;background:var(--linho);overflow:hidden}
+.peca .foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.peca:hover .foto img{transform:scale(1.05)}
+.peca .foto .etiqueta{position:absolute;left:8px;top:8px}
+.peca .foto .etiqueta.enc{background:var(--papel);color:var(--tinta)}
+.peca .info{display:flex;flex-direction:column;flex:1;padding:12px 12px 14px}
+.peca h3{font-size:18px;line-height:1.2}
+.peca p{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--tinta-2)}
+.peca .rodape{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.preco{font-size:18px;font-weight:500;font-variant-numeric:tabular-nums}
+.parcela{font-size:13px;color:var(--tinta-2)}
+.preco.consulta{font-size:15px;font-weight:400;color:var(--tinta-2)}
+.comprar{margin-top:8px;display:flex;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--tinta);background:var(--tinta);color:var(--papel);font:500 14px/1 var(--sans);text-decoration:none;cursor:pointer;width:100%;transition:background .25s}
+.comprar:hover{background:#4a423b}
+.comprar.direct{background:transparent;color:var(--tinta)}
+.comprar.direct:hover{background:var(--linho)}
+
+.personal{background:var(--papel);padding:56px 0}
+.personal .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.personal h2{font-size:clamp(28px,4vw,40px)}
+.personal p{color:var(--tinta-2);margin:14px 0 0}
+.personal .acoes{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+#fio-dec{width:100%;height:120px}
+
+/* sacola */
+.fundo{position:fixed;inset:0;background:rgba(43,38,33,.45);z-index:70;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.fundo.aberta{opacity:1;visibility:visible}
+.gaveta{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(430px,100%);background:var(--creme);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.7,.2,1);visibility:hidden}
+.gaveta.aberta{transform:none;visibility:visible}
+.gaveta header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--linho);background:var(--papel)}
+.gaveta header h2{font-size:26px}
+.fechar{width:40px;height:40px;border:1px solid transparent;background:transparent;font-size:26px;line-height:1;cursor:pointer}
+.fechar:hover{border-color:var(--tinta)}
+.corpo{flex:1;overflow-y:auto;padding:16px 20px}
+.itens{list-style:none;margin:0;padding:0}
+.itens li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linho)}
+.itens img{width:56px;height:70px;object-fit:cover;background:var(--linho)}
+.itens h3{font-size:16px;line-height:1.25}
+.itens .val{font-size:15px;font-weight:500;white-space:nowrap}
+.qtd{display:inline-flex;align-items:center;border:1px solid var(--borda);margin-top:6px;background:var(--papel)}
+.qtd button{width:30px;height:30px;border:0;background:transparent;cursor:pointer;font-size:17px}
+.qtd button:hover{background:var(--linho)}
+.qtd span{min-width:24px;text-align:center;font-size:14px}
+.vazia{color:var(--tinta-2);text-align:center;padding:40px 0}
+.bloco-g{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.cep{display:flex;gap:8px}
+.cep .entrada{flex:1}
+.cep .botao{min-height:44px;padding:0 16px}
+.fretes{display:grid;gap:8px}
+.fretes label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--borda);background:var(--papel);cursor:pointer;font-size:15px}
+.fretes label:has(input:checked){border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
+.fretes input{accent-color:var(--tinta);margin:0 8px 0 0}
+.fretes small{display:block;color:var(--tinta-2);font-size:13px}
+.pag{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--borda)}
+.pag label{cursor:pointer}
+.pag input{position:absolute;opacity:0;pointer-events:none}
+.pag span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;font-size:15px;background:var(--papel);line-height:1.2;text-align:center}
+.pag small{font-size:12px;color:var(--tinta-2)}
+.pag input:checked+span{background:var(--tinta);color:var(--papel)}
+.pag input:checked+span small{color:#d9cfc2}
+.pag input:focus-visible+span{outline:2px solid var(--tinta);outline-offset:-4px}
+.contas{border-top:1px solid var(--linho);padding:14px 20px 18px;background:var(--papel)}
+.contas dl{margin:0 0 12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}
+.contas dt{color:var(--tinta-2)}
+.contas dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.contas .tot{font-size:19px;font-weight:500;color:var(--tinta)}
+
+dialog{border:1px solid var(--linho);background:var(--papel);padding:28px;width:min(460px,calc(100% - 32px))}
+dialog::backdrop{background:rgba(43,38,33,.5)}
+dialog h2{font-size:28px;margin-top:12px}
+dialog p{color:var(--tinta-2);margin:12px 0 0;font-size:16px}
+dialog ol{margin:14px 0 0;padding-left:20px;color:var(--tinta-2);font-size:15px}
+dialog ol li+li{margin-top:6px}
+dialog .botao{margin-top:22px}
+
+@media (max-width:959px){.grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media (max-width:760px){
+  .abertura .wrap,.personal .wrap{grid-template-columns:1fr;gap:20px}
+  .abertura .logo{order:-1;justify-self:start;max-width:150px}
+  .topo nav{display:none}
+}
+@media (max-width:639px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.peca h3{font-size:16px}}
+</style>
+</head>
+<body>
+
+<div class="faixa"><div class="wrap"><span><b>Proposta 3 de 3</b> · Loja com pagamento no site</span><a href="propostas.html">Ver as 3 propostas</a></div></div>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#"><img src="img/logo-mini.webp" alt="" width="44" height="44"><span>Fio vivo</span></a>
+    <nav aria-label="Seções"><a href="#loja">Loja</a><a href="#personalizada">Sob encomenda</a></nav>
+    <button class="sacola-bt" type="button" id="abre-sacola" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Sacola <b id="cont">0</b></button>
+  </div>
+</header>
+<hr class="fio">
+
+<main>
+<div class="abertura">
+  <div class="wrap">
+    <div>
+      <span class="etiqueta">Feito à mão</span>
+      <h1>Escolha, pague aqui e receba em casa</h1>
+      <p>Guias, brajás, colares, pulseiras e conjuntos montados à mão por <a href="https://www.instagram.com/lemoos___/" target="_blank" rel="noopener">@lemoos___</a>. As peças prontas você compra direto no site. As personalizadas a gente combina no direct.</p>
+      <ul class="garantias">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 12l2 2 4-4"/></svg>Pix ou cartão em até 3×</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg>Envio para todo o Brasil</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/></svg>Pagamento seguro</li>
+      </ul>
+    </div>
+    <img class="logo" src="img/logo.webp" alt="Logo da Fio vivo" width="560" height="560">
+  </div>
+</div>
+
+<div class="barra-loja" id="loja">
+  <div class="wrap" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+</div>
+
+<section class="vitrine">
+  <div class="wrap"><div class="grade" id="grade"></div></div>
+</section>
+
+<section class="personal" id="personalizada">
+  <div class="wrap">
+    <div>
+      <span class="etiqueta">Sob encomenda</span>
+      <h2>Quer uma guia com as suas cores?</h2>
+      <p>As peças personalizadas continuam pelo direct: você conta as cores, as contas e os búzios, e a Liz monta e te passa o valor. Depois o pagamento pode ser feito por um link, sem complicação.</p>
+      <div class="acoes"><a class="botao" href="https://ig.me/m/_fiovivo_" target="_blank" rel="noopener">Pedir no direct</a></div>
+    </div>
+    <svg id="fio-dec" viewBox="0 0 420 120" aria-hidden="true"></svg>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Fio vivo · Contos em Contas · <a href="https://www.instagram.com/_fiovivo_/" target="_blank" rel="noopener">@_fiovivo_</a></p>
+    <p>Site feito por <a href="https://gabriellimakuiawinski-alt.github.io/Portif-lio/" target="_blank" rel="noopener">Gabriel Kuiawinski</a> · prévia, sem cobranças reais</p>
+  </div>
+</footer>
+
+<div class="fundo" id="fundo"></div>
+<aside class="gaveta" id="gaveta" aria-labelledby="t-sacola" role="dialog" aria-modal="true">
+  <header><h2 id="t-sacola">Sua sacola</h2><button class="fechar" type="button" id="fecha" aria-label="Fechar sacola">×</button></header>
+  <div class="corpo">
+    <ul class="itens" id="itens"></ul>
+    <div id="etapas">
+      <div class="bloco-g">
+        <label class="rotulo" for="cep">Frete</label>
+        <form class="cep" id="f-cep"><input class="entrada num" id="cep" inputmode="numeric" placeholder="Seu CEP" maxlength="9" autocomplete="postal-code"><button class="botao claro" type="submit">Calcular</button></form>
+        <div class="fretes" id="fretes"></div>
+      </div>
+      <div class="bloco-g">
+        <span class="rotulo" id="r-pag">Pagamento</span>
+        <div class="pag" role="radiogroup" aria-labelledby="r-pag">
+          <label><input type="radio" name="pag" value="pix" checked><span>Pix<small>5% de desconto</small></span></label>
+          <label><input type="radio" name="pag" value="cartao"><span>Cartão<small>até 3× sem juros</small></span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contas">
+    <dl>
+      <dt>Peças</dt><dd id="v-pecas">R$ 0,00</dd>
+      <dt>Frete</dt><dd id="v-frete">calcule acima</dd>
+      <dt id="l-desc" hidden>Desconto Pix</dt><dd id="v-desc" hidden></dd>
+      <dt class="tot">Total</dt><dd class="tot" id="v-total">R$ 0,00</dd>
+    </dl>
+    <button class="botao cheio" type="button" id="finalizar" disabled>Finalizar compra</button>
+  </div>
+</aside>
+
+<dialog id="dlg">
+  <span class="etiqueta">Demonstração</span>
+  <h2>Aqui abriria o pagamento</h2>
+  <p>Na versão final, este botão leva pro checkout seguro do Mercado Pago, da InfinitePay ou do PagBank (a Liz escolhe). Nenhuma cobrança é feita nesta prévia.</p>
+  <ol>
+    <li>A cliente paga com Pix ou cartão.</li>
+    <li>A Liz recebe o aviso do pedido pago, com o endereço de entrega.</li>
+    <li>A peça sai do estoque sozinha e ela só embala e envia.</li>
+  </ol>
+  <form method="dialog"><button class="botao cheio">Entendi</button></form>
+</dialog>
+
+<div class="selo">Prévia</div>
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script src="pecas.js"></script>
+<script>
+(function(){
+  var P=window.PECAS||[];
+  var CATS={todas:{n:"Todas",c:""},guias:{n:"Guias",c:"var(--lilas)"},colares:{n:"Colares",c:"var(--coral)"},conjuntos:{n:"Conjuntos",c:"var(--salvia)"},pulseiras:{n:"Pulseiras",c:"var(--amarelo)"}};
+  function $(id){return document.getElementById(id)}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function valor(p){var v=parseFloat((p||"").replace(/[^0-9,]/g,"").replace(",","."));return isNaN(v)?null:v}
+  function reais(v){return "R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+  var aviso=$("aviso"),tA;function mostra(t){aviso.textContent=t;aviso.className="ver";clearTimeout(tA);tA=setTimeout(function(){aviso.className=""},2600)}
+
+  /* Na prévia, peças sem preço e algumas guias ficam "sob encomenda"; na versão final a Liz marca isso no painel. */
+  var encomenda={p27:1,p28:1};
+  var sacola={},frete=null,cat="todas";
+
+  Object.keys(CATS).forEach(function(k){
+    var b=el("button");b.type="button";b.setAttribute("aria-pressed",k==="todas");
+    if(CATS[k].c){var i=el("i");i.style.background=CATS[k].c;b.appendChild(i)}
+    b.appendChild(document.createTextNode(CATS[k].n));
+    b.addEventListener("click",function(){cat=k;[].forEach.call($("filtros").children,function(x){x.setAttribute("aria-pressed",x===b)});vitrine()});
+    $("filtros").appendChild(b);
+  });
+
+  function vitrine(){
+    var g=$("grade");g.textContent="";
+    P.filter(function(p){return cat==="todas"||p.cat===cat}).forEach(function(p,ix){
+      var v=valor(p.preco),enc=!v||encomenda[p.id];
+      var a=el("article","peca");
+      var f=el("div","foto"),im=el("img");im.src=p.img;im.alt=p.nome+(p.sub?", "+p.sub.toLowerCase():"");im.loading=ix<8?"eager":"lazy";im.width=400;im.height=500;f.appendChild(im);
+      f.appendChild(el("span","etiqueta"+(enc?" enc":""),enc?"Sob encomenda":"Pronta entrega"));a.appendChild(f);
+      var info=el("div","info");info.appendChild(el("h3",null,p.nome));if(p.sub)info.appendChild(el("p",null,p.sub));
+      var r=el("div","rodape");
+      if(v){r.appendChild(el("span","preco",reais(v)));r.appendChild(el("span","parcela",v>=60?"ou 3× de "+reais(v/3):"ou "+reais(v*.95)+" no Pix"))}
+      else r.appendChild(el("span","preco consulta","Valor no direct"));
+      if(enc){var l=el("a","comprar direct","Encomendar no direct");l.href="https://ig.me/m/_fiovivo_";l.target="_blank";l.rel="noopener";r.appendChild(l)}
+      else{var b=el("button","comprar","Colocar na sacola");b.type="button";b.addEventListener("click",function(){sacola[p.id]=(sacola[p.id]||0)+1;atualiza();mostra("“"+p.nome+"” na sacola");var c=$("cont");c.classList.remove("pula");void c.offsetWidth;c.classList.add("pula")});r.appendChild(b)}
+      info.appendChild(r);a.appendChild(info);g.appendChild(a);
+    });
+  }
+
+  function subtotal(){return Object.keys(sacola).reduce(function(a,id){var p=P.find(function(x){return x.id===id});return a+valor(p.preco)*sacola[id]},0)}
+  function atualiza(){
+    var n=Object.keys(sacola).reduce(function(a,k){return a+sacola[k]},0);$("cont").textContent=n;
+    var ul=$("itens");ul.textContent="";
+    if(!n){ul.appendChild(el("li","vazia","Sua sacola está vazia."));$("etapas").hidden=true}else $("etapas").hidden=false;
+    Object.keys(sacola).forEach(function(id){
+      var p=P.find(function(x){return x.id===id}),li=el("li"),im=el("img");im.src=p.img;im.alt="";li.appendChild(im);
+      var d=el("div");d.appendChild(el("h3",null,p.nome+(p.sub?", "+p.sub.toLowerCase():"")));
+      var q=el("div","qtd"),m=el("button",null,"−"),s=el("span","num",sacola[id]),ma=el("button",null,"+");m.type=ma.type="button";m.setAttribute("aria-label","Tirar uma");ma.setAttribute("aria-label","Colocar mais uma");
+      m.addEventListener("click",function(){sacola[id]--;if(sacola[id]<=0)delete sacola[id];atualiza()});ma.addEventListener("click",function(){sacola[id]++;atualiza()});
+      q.appendChild(m);q.appendChild(s);q.appendChild(ma);d.appendChild(q);li.appendChild(d);
+      li.appendChild(el("span","val num",reais(valor(p.preco)*sacola[id])));ul.appendChild(li);
+    });
+    var sub=subtotal(),pix=document.querySelector("input[name=pag]:checked").value==="pix",desc=pix?sub*.05:0;
+    $("v-pecas").textContent=reais(sub);
+    $("v-frete").textContent=frete?reais(frete.v):"calcule acima";
+    $("l-desc").hidden=$("v-desc").hidden=!pix||!n;$("v-desc").textContent="− "+reais(desc);
+    $("v-total").textContent=reais(sub-desc+(frete?frete.v:0));
+    $("finalizar").disabled=!n||!frete;
+    $("finalizar").textContent=!n?"Finalizar compra":!frete?"Calcule o frete pra continuar":"Finalizar compra";
+  }
+  document.querySelectorAll("input[name=pag]").forEach(function(r){r.addEventListener("change",atualiza)});
+
+  /* frete de exemplo por região do CEP; na versão final vem do Melhor Envio ou dos Correios */
+  $("cep").addEventListener("input",function(e){var d=e.target.value.replace(/\D/g,"").slice(0,8);e.target.value=d.length>5?d.slice(0,5)+"-"+d.slice(5):d});
+  $("f-cep").addEventListener("submit",function(e){
+    e.preventDefault();var d=$("cep").value.replace(/\D/g,"");
+    var box=$("fretes");box.textContent="";frete=null;
+    if(d.length!==8){mostra("Digite o CEP com 8 números");atualiza();return}
+    var r=+d[0],sp=r<=1,sul=r>=8,perto=sp?0:(r<=3||sul)?1:2;
+    var ops=[{n:"PAC",v:[16.9,24.5,32.9][perto],p:[3,6,9][perto]},{n:"SEDEX",v:[24.9,38.9,54.9][perto],p:[1,3,5][perto]}];
+    if(sp)ops.unshift({n:"Retirar com a Liz",v:0,p:0,ret:1});
+    ops.forEach(function(o,i){
+      var l=el("label"),ip=el("input");ip.type="radio";ip.name="frete";ip.checked=i===0;
+      ip.addEventListener("change",function(){frete=o;atualiza()});
+      var a=el("span");a.appendChild(ip);a.appendChild(document.createTextNode(o.n));
+      var sm=el("small",null,o.ret?"combina o lugar no direct":"chega em até "+o.p+(o.p===1?" dia útil":" dias úteis"));a.appendChild(sm);
+      l.appendChild(a);l.appendChild(el("span","num",o.v?reais(o.v):"grátis"));box.appendChild(l);
+    });
+    frete=ops[0];atualiza();
+  });
+
+  var gav=$("gaveta"),fundo=$("fundo"),ultimoFoco;
+  function abre(){ultimoFoco=document.activeElement;gav.classList.add("aberta");fundo.classList.add("aberta");document.body.style.overflow="hidden";setTimeout(function(){$("fecha").focus()},50)}
+  function fecha(){gav.classList.remove("aberta");fundo.classList.remove("aberta");document.body.style.overflow="";if(ultimoFoco)ultimoFoco.focus()}
+  $("abre-sacola").addEventListener("click",abre);$("fecha").addEventListener("click",fecha);fundo.addEventListener("click",fecha);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&gav.classList.contains("aberta"))fecha()});
+  $("finalizar").addEventListener("click",function(){var d=$("dlg");if(d.showModal)d.showModal();else d.setAttribute("open","")});
+
+  /* fio de contas decorativo, nas cores da logo */
+  (function(){
+    var NS="http://www.w3.org/2000/svg",sv=$("fio-dec"),cores=["#efd08a","#eba196","#efbccb","#bba6dc","#9db2e4","#acd5e8","#adc9a0"],n=23;
+    var f=document.createElementNS(NS,"path");f.setAttribute("d","M6 24 Q210 120 414 24");f.setAttribute("fill","none");f.setAttribute("stroke","#a9876a");f.setAttribute("stroke-width","1.2");sv.appendChild(f);
+    for(var i=0;i<n;i++){var t=(i+.5)/n,x=(1-t)*(1-t)*6+2*(1-t)*t*210+t*t*414,y=(1-t)*(1-t)*24+2*(1-t)*t*120+t*t*24,o=document.createElementNS(NS,"circle");
+      o.setAttribute("cx",x.toFixed(1));o.setAttribute("cy",y.toFixed(1));o.setAttribute("r",i%4===3?5:8.5);o.setAttribute("fill",i%4===3?"#c7a049":cores[i%cores.length]);o.setAttribute("stroke","rgba(40,25,10,.3)");o.setAttribute("stroke-width",".8");sv.appendChild(o)}
+  })();
+
+  vitrine();atualiza();
+})();
+</script>
+</body>
+</html>
